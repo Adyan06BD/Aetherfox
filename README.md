@@ -1,109 +1,71 @@
 <div align="center">
+  <img src="https://raw.githubusercontent.com/Adyan06BD/ForgeBD.github.io/main/aetherfox-icon.png" alt="Aetherfox Browser Logo" width="112" height="112" />
 
-<img src="https://raw.githubusercontent.com/Adyan06BD/ForgeBD.github.io/main/aetherfox-icon.png" width="112" alt="Aetherfox icon" />
+  <h1>Aetherfox Browser</h1>
 
-# Aetherfox Browser
+  <p>
+    <strong>Privacy-First • Rust-Powered • Material You Design 3</strong><br />
+    A lightweight, high-speed browser built for Android phones, tablets, desktops, and TVs.
+  </p>
 
-**A privacy-focused Android browser built on Mozilla’s GeckoView, with a Rust core.**
+  <p>
+    <a href="https://github.com/Adyan06BD/Aetherfox/releases/latest">
+      <img src="https://img.shields.io/badge/Release-v2.0%20Stable-10B981?style=for-the-badge&logo=android&logoColor=white" alt="Release v2.0 Stable" />
+    </a>
+    <img src="https://img.shields.io/badge/Engine-GeckoView%20162.0-FF7139?style=for-the-badge&logo=firefox-browser&logoColor=white" alt="GeckoView 162.0" />
+    <img src="https://img.shields.io/badge/Core-Rust%2016%20KB%20Aligned-DEA584?style=for-the-badge&logo=rust&logoColor=black" alt="Rust 16 KB Aligned" />
+    <a href="https://forgebd.lip-bd.workers.dev/">
+      <img src="https://img.shields.io/badge/Hub-ForgeBD%20Portal-006A4E?style=for-the-badge" alt="ForgeBD Portal" />
+    </a>
+  </p>
 
-![Release](https://img.shields.io/github/v/release/Adyan06BD/Aetherfox?include_prereleases&style=flat-square&label=release)
-![Status](https://img.shields.io/badge/status-public%20beta-fbbf24?style=flat-square)
-![Platform](https://img.shields.io/badge/platform-Android-3ddc84?style=flat-square&logo=android&logoColor=white)
-![Engine](https://img.shields.io/badge/engine-GeckoView-7c3aed?style=flat-square)
-![Core](https://img.shields.io/badge/core-Rust-dea584?style=flat-square&logo=rust&logoColor=black)
-![Price](https://img.shields.io/badge/price-free-10b981?style=flat-square)
-![Desktop](https://img.shields.io/badge/desktop-in%20development-64748b?style=flat-square)
-
-[![Download APK](https://img.shields.io/badge/Download-APK%20%28beta%29-2ea44f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Adyan06BD/Aetherfox/releases/latest)
-
-[Install](#install) | [Features](#features) | [How it works](#how-it-works) | [Roadmap](#roadmap) | [FAQ](#faq) | [Report a bug](https://github.com/Adyan06BD/Aetherfox/issues)
-
+  <p>
+    <a href="https://github.com/Adyan06BD/Aetherfox/releases/latest"><strong>Download v2.0 APKs</strong></a>
+    &nbsp;•&nbsp;
+    <a href="https://forgebd.lip-bd.workers.dev/"><strong>Official ForgeBD Store</strong></a>
+    &nbsp;•&nbsp;
+    <a href="https://github.com/Adyan06BD/Aetherfox/issues"><strong>Report an Issue</strong></a>
+  </p>
 </div>
-
-> [!NOTE]
-> Aetherfox is in public beta. Some features are missing and there may be small bugs. If you find one, please [open an issue](https://github.com/Adyan06BD/Aetherfox/issues).
 
 ---
 
-## Install
+### Core Architecture & Features
 
-1. Download the APK from the [Releases page](https://github.com/Adyan06BD/Aetherfox/releases/latest). The current build is one APK for all phone types, about 280 MB. Smaller downloads for specific phone types are planned.
-2. Open the file on your phone. If Android asks, allow installs from your browser or file manager.
-3. To check your download, compare its SHA-256 with the one shown next to the file on the Releases page.
+* **Rust Privacy & Security Engine (`libaether_core.so`):** Zero-allocation ad and tracker blocking (`Strict` Enhanced Tracking Protection), automatic tracking query stripping (`utm_*`, `fbclid`, `gclid`, `si`), phishing/homograph domain protection, offline QR code link sharing, and an encrypted local Password & Autofill vault.
+* **Unified Top & Bottom Omnibox:** Switch effortlessly between Top and Bottom toolbar placement. In Bottom mode, the address bar docks cleanly above any soft keyboard—including Gboard, Redmi/Xiaomi Keyboard, SwiftKey, and FlorisBoard.
+* **Shadow DOM Long-Press Menu:** Traverses nested SPA and Shadow DOM elements (including mobile YouTube video cards) to open a theme-matched floating menu with **Open in new tab**, **Open in background tab**, **Open in private tab**, **Open image in new tab**, **Copy link**, **Share**, and **Download / Save**.
+* **Material You Expressive Control Tray:** Compact pull-up Quick-Settings sheet featuring live toggles for installed extensions, **Page Zoom (`50%–200%`)**, **Reader Mode**, **Find in Page**, **Save as PDF**, **Print**, and **Tab Collections**.
+* **Low-RAM & Multi-Device Optimization:** Automatic background tab suspension (`setActive(false)`), Android App Zygote process support, and `DeviceTierManager` scaling from 512 MB RAM phones to Samsung DeX, ChromeOS, FydeOS, PrimeOS, and Android TV.
 
-## Features
+---
 
-| Feature | What you get |
-| :-- | :-- |
-| Three toolbar layouts | Bottom, top, or split (address bar on top, buttons at the bottom) |
-| Floating bars | Material You pill-shaped bars with no background strip |
-| Website dark mode | Pages follow the browser’s light or dark theme |
-| Customization | Wallpaper presets or your own image, page text size, and UI size |
-| Reader view | A clean, distraction-free view for articles |
-| Long-press menu | Copy, share, and download options for links and images |
-| Site permissions | Camera, microphone, and location prompts per site |
-| Extensions | Install add-ons from Mozilla Add-ons |
-| Downloads manager | See and manage your downloads |
-| Privacy tools | HTTPS upgrade, tracker and ad blocking, and removal of tracking parameters from links |
+### Download Guide (`v2.0`)
 
-## How it works
+Download the APK built for your device's processor architecture from **[GitHub Releases](https://github.com/Adyan06BD/Aetherfox/releases/latest)**:
 
-```mermaid
-flowchart TD
-    UI["Android interface<br/>Jetpack Compose"] --> GV["GeckoView<br/>Mozilla's rendering engine"]
-    GV --> CORE["aether_core<br/>Rust library"]
-    DESK["Desktop shell<br/>in development"] -.-> CORE
-    CORE --> HTTPS["HTTPS upgrade"]
-    CORE --> BLOCK["Tracker and ad blocking"]
-    CORE --> CLEAN["Tracking parameter removal"]
+| APK Asset | Target Devices |
+| :--- | :--- |
+| `app-arm64-v8a-release.apk` | **Recommended** — Modern Android phones & tablets (2018–2026), Samsung DeX |
+| `app-armeabi-v7a-release.apk` | Older 32-bit ARM phones & legacy Android TV boxes |
+| `app-x86_64-release.apk` | Chromebooks (ChromeOS), FydeOS, PrimeOS, Phoenix OS & PC emulators |
+| `app-universal-release.apk` | All-in-one build compatible with every supported CPU architecture |
 
-    classDef ui fill:#1e3a8a,stroke:#93c5fd,color:#ffffff
-    classDef engine fill:#4c1d95,stroke:#c4b5fd,color:#ffffff
-    classDef core fill:#7c2d12,stroke:#fdba74,color:#ffffff
-    classDef later fill:#1f2937,stroke:#9ca3af,color:#ffffff,stroke-dasharray: 5 5
-    class UI ui
-    class GV engine
-    class CORE,HTTPS,BLOCK,CLEAN core
-    class DESK later
-```
+#### Quick Installation
+1. Download the matching `.apk` file from the **Assets** section on the latest release page.
+2. When prompted by Android, enable **"Install unknown apps"** for your browser or file manager.
+3. *(Optional)* Open **Settings → Set Aetherfox as Default Browser** to open external links directly in Aetherfox.
 
-The interface is written in Jetpack Compose. Web pages are drawn by GeckoView, Mozilla’s browser engine. A Rust library called `aether_core` handles HTTPS upgrades, tracker and ad blocking rules, and the removal of tracking parameters from links.
+---
 
-## Roadmap
+### Credits & Licensing
 
-- [x] Android public beta
-- [ ] Page translation
-- [ ] Smaller downloads for specific phone types
-- [ ] Google Play release
-- [ ] Desktop version for Linux and Windows
+<div align="center">
+  <p>
+    🇧🇩 <strong>Built in Dhaka, Bangladesh by <a href="https://forgebd.lip-bd.workers.dev/">ForgeBD</a></strong><br />
+    Lead Dev: <strong>Adyan Rahman</strong> (<a href="https://github.com/Adyan06BD">@Adyan06BD</a>)
+  </p>
+</div>
 
-## FAQ
-
-<details>
-<summary>Is Aetherfox open source?</summary>
-
-No. It is free to use, but the source code is not published.
-
-</details>
-
-<details>
-<summary>Is this Firefox?</summary>
-
-No. Aetherfox uses GeckoView, the same engine that Firefox for Android is built on, so pages render in a similar way. It is an independent app and is not made by Mozilla.
-
-</details>
-
-<details>
-<summary>Why is the download so large?</summary>
-
-GeckoView is a full browser engine, and the current APK contains builds for several phone types. Smaller per-phone downloads are planned.
-
-</details>
-
-## Credits and license
-
-Aetherfox is free to use. Copyright 2026 ForgeBD. All rights reserved.
-
-Aetherfox uses Mozilla’s GeckoView engine under the [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/). The visual design is inspired by Zen Browser. Aetherfox is not affiliated with or endorsed by Mozilla or Zen Browser. Firefox and Mozilla are trademarks of the Mozilla Foundation.
-
-More apps by ForgeBD: [forgebd.lip-bd.workers.dev](https://forgebd.lip-bd.workers.dev/)
+* **Proprietary Freeware:** Copyright © 2026 **Adyan06BD**. All rights reserved.
+* **Mozilla GeckoView:** Incorporates Mozilla's open-source GeckoView engine licensed under the [Mozilla Public License 2.0 (MPL-2.0)](https://www.mozilla.org/en-US/MPL/2.0/). Aetherfox Browser is an independent project and is not affiliated with or endorsed by Mozilla Corporation.
