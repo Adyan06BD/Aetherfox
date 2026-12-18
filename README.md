@@ -1,6 +1,6 @@
 <div align="center">
   <!-- Keep your existing logo <img> tag path if different -->
-  <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="84" alt="Aetherfox Logo" />
+  <img src="./aetherfox-icon.png" width="84" alt="Aetherfox Logo" />
   <h1>Aetherfox</h1>
   <p><strong>Next-Gen Dual-Engine Android Browser Powered by Rust</strong></p>
 
