@@ -1,0 +1,343 @@
+╔═════════════════════════════════════════════════════════════════════════════╗
+
+║                                                                             ║
+
+║                        A E T H E R F O X   B R O W S E R                    ║
+
+║            END-USER LICENSE AGREEMENT & PROPRIETARY FREEWARE LICENSE        ║
+
+║                                                                             ║
+
+║         Copyright (c) 2026 Adyan Rahman Zayan (ForgeBD).                    ║
+
+║         All Rights Reserved.                                                ║
+
+║                                                                             ║
+
+╚═════════════════════════════════════════════════════════════════════════════╝
+
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+
+│  AT A GLANCE — LICENSE SUMMARY                                              │
+
+├────────────────────────────────────────┬────────────────────────────────────┤
+
+│  ALLOWED (YES)                         │  FORBIDDEN (NO)                    │
+
+├────────────────────────────────────────┼────────────────────────────────────┤
+
+│  [✓] Download official APKs            │  [✗] Re-upload / mirror APKs       │
+
+│  [✓] Install on your personal devices  │  [✗] Modify, patch, or re-sign     │
+
+│  [✓] Use free of charge (personal)     │  [✗] Reverse engineer / decompile  │
+
+│  [✓] Share official GitHub links       │  [✗] Sell or bundle commercially   │
+
+│                                        │  [✗] Rebrand or claim authorship   │
+
+└────────────────────────────────────────┴────────────────────────────────────┘
+
+
+
+IMPORTANT: PLEASE READ THIS LICENSE CAREFULLY BEFORE DOWNLOADING, INSTALLING,
+
+OR USING THE AETHERFOX SOFTWARE. BY DOWNLOADING, INSTALLING, OR OTHERWISE
+
+USING THE SOFTWARE, YOU AGREE TO BE BOUND BY THE TERMS OF THIS LICENSE. IF YOU
+
+DO NOT AGREE TO THESE TERMS, DO NOT DOWNLOAD, INSTALL, OR USE THE SOFTWARE.
+
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+  [01]  DEFINITIONS
+
+═══════════════════════════════════════════════════════════════════════════════
+
+  • "Software"          Compiled Aetherfox Android application packages (APKs),
+
+                        native libraries (including the Aether Core Rust
+
+                        library), UI assets, icons, branding, documentation,
+
+                        and any updates or patches provided by the Licensor.
+
+
+
+  • "Licensor"/"Author" Adyan Rahman Zayan (operating as ForgeBD), the sole
+
+                        owner of all proprietary rights in the Software.
+
+
+
+  • "You" / "User"      Any individual or legal entity downloading, installing,
+
+                        or using the Software.
+
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+  [02]  GRANT OF LICENSE  (PROPRIETARY FREEWARE)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Subject to your strict compliance with this Agreement, the Licensor grants you
+
+a limited, personal, non-exclusive, non-transferable, revocable, royalty-free
+
+license to download, install, and run official, unmodified compiled builds of
+
+the Software on Android-compatible devices that you own or control, strictly
+
+for personal, non-commercial use.
+
+
+
+  ┌─────────────────────────────────────────────────────────────────────────┐
+
+  │  STATUS: PROPRIETARY FREEWARE                                           │
+
+  │  This Software is NOT open-source. No source code license is granted.   │
+
+  └─────────────────────────────────────────────────────────────────────────┘
+
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+  [03]  OWNERSHIP & INTELLECTUAL PROPERTY
+
+═══════════════════════════════════════════════════════════════════════════════
+
+All right, title, and interest in and to the Software—including its source
+
+code, compiled binaries, architecture, dual-engine orchestration layer, Rust
+
+core implementation, UI/UX design, graphics, trademarks, logos, and the name
+
+"Aetherfox"—are and shall remain the exclusive property of Adyan Rahman Zayan
+
+(ForgeBD). All rights not expressly granted to you herein are reserved.
+
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+  [04]  STRICT RESTRICTIONS
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Unless expressly authorized in writing by the Licensor, you agree that you will
+
+NOT, and will not permit any third party to:
+
+
+
+  [✗] a. COPY OR REDISTRIBUTE
+
+         Re-upload, mirror, host, sell, lease, sublicense, or redistribute the
+
+         Software (including APK files) on any third-party website, app store,
+
+         forum, or repository. Official distribution occurs solely through the
+
+         Licensor's official GitHub Releases and website.
+
+
+
+  [✗] b. MODIFY OR CREATE DERIVATIVE WORKS
+
+         Modify, patch, repackage, re-sign, translate, adapt, or create
+
+         derivative works based on the Software or any part thereof (including
+
+         "modded APKs" or rebranded clones).
+
+
+
+  [✗] c. REVERSE ENGINEER
+
+         Decompile, disassemble, reverse engineer, decrypt, or attempt to
+
+         derive the source code, algorithms, or structure of the Software or
+
+         its native Rust core, except solely to the extent expressly permitted
+
+         by applicable law notwithstanding this limitation.
+
+
+
+  [✗] d. COMMERCIAL EXPLOITATION
+
+         Use the Software, its name, or its assets for any commercial purpose,
+
+         paid distribution, bundling with other software, or ad-injected
+
+         repackaging.
+
+
+
+  [✗] e. REMOVE NOTICES
+
+         Remove, obscure, alter, or tamper with any copyright, trademark,
+
+         attribution, or proprietary notices embedded in or displayed by the
+
+         Software.
+
+
+
+  [✗] f. IMPERSONATION
+
+         Claim authorship or ownership of the Software, or use the "Aetherfox"
+
+         name, logo, or visual identity in a way that implies endorsement by or
+
+         affiliation with the Licensor.
+
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+  [05]  THIRD-PARTY OPEN-SOURCE COMPONENTS
+
+═══════════════════════════════════════════════════════════════════════════════
+
+While the Aetherfox application and its proprietary codebase are closed-source
+
+and fully reserved under this Agreement, the Software incorporates unmodified
+
+third-party open-source components governed by their respective licenses:
+
+
+
+┌────────────────────────────────────┬───────────────────────┬────────────────┐
+
+│  Component                         │  License              │  Scope         │
+
+├────────────────────────────────────┼───────────────────────┼────────────────┤
+
+│  Mozilla GeckoView                 │  MPL-2.0              │  Unmodified    │
+
+│  Chromium / Android System WebView │  BSD 3-Clause         │  Unmodified    │
+
+│  uBlock Origin                     │  GPL-3.0              │  Unmodified    │
+
+└────────────────────────────────────┴───────────────────────┴────────────────┘
+
+
+
+Nothing in this Agreement limits or overrides the rights granted to you by the
+
+respective licenses strictly with respect to those unmodified third-party
+
+components themselves. Aetherfox is an independent project and is not
+
+affiliated with, endorsed by, or sponsored by Mozilla Corporation, Google LLC,
+
+or the uBlock Origin project.
+
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+  [06]  DISCLAIMER OF WARRANTIES
+
+═══════════════════════════════════════════════════════════════════════════════
+
+THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY
+
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT.
+
+THE LICENSOR DOES NOT WARRANT THAT THE SOFTWARE WILL BE ERROR-FREE,
+
+UNINTERRUPTED, OR FREE FROM SECURITY VULNERABILITIES. YOU USE THE SOFTWARE AT
+
+YOUR OWN RISK.
+
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+  [07]  LIMITATION OF LIABILITY
+
+═══════════════════════════════════════════════════════════════════════════════
+
+IN NO EVENT SHALL THE LICENSOR (ADYAN RAHMAN ZAYAN / FORGEBD) BE LIABLE FOR
+
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, CONSEQUENTIAL, OR
+
+PUNITIVE DAMAGES (INCLUDING, WITHOUT LIMITATION, LOSS OF DATA, LOSS OF PROFITS,
+
+DEVICE DAMAGE, OR BUSINESS INTERRUPTION) ARISING OUT OF OR IN CONNECTION WITH
+
+THE USE OF, OR INABILITY TO USE, THE SOFTWARE, EVEN IF ADVISED OF THE
+
+POSSIBILITY OF SUCH DAMAGES.
+
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+  [08]  TERMINATION
+
+═══════════════════════════════════════════════════════════════════════════════
+
+This Agreement is effective until terminated. Your rights under this Agreement
+
+will terminate automatically without notice if you fail to comply with any of
+
+its terms or restrictions. Upon termination, you must immediately cease all use
+
+of the Software and destroy all copies of the Software in your possession.
+
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+  [09]  GOVERNING LAW & SEVERABILITY
+
+═══════════════════════════════════════════════════════════════════════════════
+
+This Agreement shall be governed by and construed in accordance with the laws
+
+of Bangladesh, without regard to its conflict of law principles. If any
+
+provision of this Agreement is found to be invalid or unenforceable by a court
+
+of competent jurisdiction, the remaining provisions shall remain in full force
+
+and effect.
+
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+  [10]  CONTACT & PERMISSIONS
+
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+
+│  Author / Rights Holder : Adyan Rahman Zayan (ForgeBD)                      │
+
+│  GitHub Repository      : https://github.com/Adyan06BD/Aetherfox            │
+
+│  Official Website       : https://forgebd.lip-bd.workers.dev                │
+
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+
+           For licensing inquiries, permission requests, or to report
+
+           unauthorized redistribution or infringement of Aetherfox,
+
+                  please reach out via the links above.
