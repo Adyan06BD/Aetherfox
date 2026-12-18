@@ -1,19 +1,19 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aetherfox v2.1 — Dual-Engine Android Browser</title>
-  <meta name="description" content="Two engines. One Rust core. Zero ads. Aetherfox v2.1 is a dual-engine (GeckoView + Chromium) Android browser with built-in uBlock Origin and 100% on-device privacy." />
-  <meta property="og:title" content="Aetherfox v2.1 — Dual-Engine Android Browser" />
-  <meta property="og:description" content="Dual-engine (GeckoView + Chromium) Android browser powered by Rust, Material You 3, and built-in uBlock Origin." />
-  <meta property="og:image" content="https://raw.githubusercontent.com/Adyan06BD/Aetherfox/main/aetherfox-icon.png" />
-  <meta name="theme-color" content="#0A0C12" />
-  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/Adyan06BD/Aetherfox/main/aetherfox-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <style>
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot; class=&quot;scroll-smooth&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot; /&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+  &lt;title&gt;Aetherfox v2.1.5 — Dual-Engine Android Browser&lt;/title&gt;
+  &lt;meta name=&quot;description&quot; content=&quot;Two engines. One Rust core. Zero ads. Aetherfox v2.1.5 is a dual-engine (GeckoView + Chromium) Android browser with built-in uBlock Origin and 100% on-device privacy.&quot; /&gt;
+  &lt;meta property=&quot;og:title&quot; content=&quot;Aetherfox v2.1.5 — Dual-Engine Android Browser&quot; /&gt;
+  &lt;meta property=&quot;og:description&quot; content=&quot;Dual-engine (GeckoView + Chromium) Android browser powered by Rust, Material You 3, and built-in uBlock Origin.&quot; /&gt;
+  &lt;meta property=&quot;og:image&quot; content=&quot;https://raw.githubusercontent.com/Adyan06BD/Aetherfox/main/aetherfox-icon.png&quot; /&gt;
+  &lt;meta name=&quot;theme-color&quot; content=&quot;#0A0C12&quot; /&gt;
+  &lt;link rel=&quot;icon&quot; type=&quot;image/png&quot; href=&quot;https://raw.githubusercontent.com/Adyan06BD/Aetherfox/main/aetherfox-icon.png&quot; /&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot; /&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin /&gt;
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot; /&gt;
+  &lt;style&gt;
     :root {
       --bg: #0A0C12;
       --surface: #121622;
@@ -32,9 +32,9 @@
       --text: #F4F6FB;
       --muted: #9CA6C2;
       --muted-2: #6E7A99;
-      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --font-display: &#39;Space Grotesk&#39;, system-ui, -apple-system, sans-serif;
+      --font-body: &#39;Inter&#39;, system-ui, -apple-system, sans-serif;
+      --font-mono: &#39;JetBrains Mono&#39;, ui-monospace, SFMono-Regular, monospace;
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 10px;
@@ -1985,39 +1985,395 @@
       }
     }
 
-  </style>
-</head>
-<body>
-  <div id="scroll-progress" aria-hidden="true"></div>
+  
+    /* === Visual Effects & Transition Polish (Round 2) === */
+    /* Kinetic hero entrance with blur-to-sharp spring */
+    @keyframes heroRevealUp {
+      from {
+        opacity: 0;
+        transform: translateY(26px) scale(0.985);
+        filter: blur(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
 
-  <div class="aurora-bg" aria-hidden="true">
-    <div class="aurora-blob blob-violet"></div>
-    <div class="aurora-blob blob-blue"></div>
-    <div class="aurora-blob blob-rust"></div>
-  </div>
-  <div class="dot-matrix" aria-hidden="true"></div>
-  <canvas id="fx-canvas" aria-hidden="true"></canvas>
-  <div id="cursor-glow" aria-hidden="true"></div>
+    .hero-copy .eyebrow {
+      animation: heroRevealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.05s backwards;
+    }
+    .hero-copy h1 {
+      animation: heroRevealUp 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.14s backwards;
+    }
+    .hero-copy .hero-sub {
+      animation: heroRevealUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.24s backwards;
+    }
+    .hero-copy .hero-ctas {
+      animation: heroRevealUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.34s backwards;
+    }
+    .hero-copy .trust-row {
+      animation: heroRevealUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.44s backwards;
+    }
+    .mockup-stage {
+      animation: heroRevealUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.22s backwards;
+    }
 
-  <!-- Floating Glass Navbar -->
-  <div class="nav-wrap">
-    <header class="navbar" id="navbar">
-      <a href="#top" class="brand" aria-label="Aetherfox Home">
-        <span class="brand-icon" id="nav-brand-icon">
-          <img src="https://raw.githubusercontent.com/Adyan06BD/Aetherfox/main/aetherfox-icon.png" alt="Aetherfox logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-          <svg style="display:none" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M5 4l4.2 4.2a8.4 8.4 0 0 1 5.6 0L19 4l-.6 6.8a7 7 0 0 1-1.9 4.7L12 20l-4.5-4.5a7 7 0 0 1-1.9-4.7L5 4z" fill="url(#foxGradNav)" />
-            <defs>
-              <linearGradient id="foxGradNav" x1="5" y1="4" x2="19" y2="20" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#A78BFA" />
-                <stop offset="1" stop-color="#5865F2" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </span>
-        <span>Aetherfox</span>
-        <span class="version-pill">v2.1</span>
-      </a>
+    /* Subtle Hero Scanline Energy Beam */
+    .hero {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(124, 92, 255, 0.055) 48%,
+        rgba(96, 165, 250, 0.085) 50%,
+        transparent 56%
+      );
+      transform: translateY(-100%);
+      animation: heroScan 9.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      z-index: -1;
+    }
+
+    @keyframes heroScan {
+      0%, 22% { transform: translateY(-100%); opacity: 0; }
+      35% { opacity: 1; }
+      68% { transform: translateY(100%); opacity: 0.7; }
+      100% { transform: translateY(100%); opacity: 0; }
+    }
+
+    /* Upgraded Blur-to-Sharp Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.975);
+      filter: blur(4px);
+      transition:
+        opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    /* Glowing Section Dividers */
+    main > section + section {
+      position: relative;
+    }
+
+    main > section + section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(86%, 980px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(124, 92, 255, 0.32) 30%, rgba(96, 165, 250, 0.36) 50%, rgba(124, 92, 255, 0.32) 70%, transparent 100%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    /* Engine Band Accent Morph & Shockwave */
+    .engine-band {
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    .engine-band.theme-gecko {
+      border-color: rgba(124, 92, 255, 0.32);
+      box-shadow: 0 20px 60px rgba(88, 101, 242, 0.14);
+    }
+
+    .engine-band.theme-chromium {
+      border-color: rgba(251, 146, 60, 0.34);
+      box-shadow: 0 20px 60px rgba(230, 81, 0, 0.14);
+    }
+
+    .engine-wave {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 0;
+    }
+
+    .engine-wave.animate {
+      animation: shockwaveExpand 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes shockwaveExpand {
+      0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.55; }
+      100% { transform: translate(-50%, -50%) scale(5.6); opacity: 0; }
+    }
+
+    .engine-band > *:not(.engine-wave) {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Phone Mode Reactive Ambient Halo */
+    .phone-shell {
+      transition: transform 0.14s ease-out, box-shadow 0.45s ease;
+    }
+
+    .phone-shell.mode-home {
+      box-shadow:
+        0 32px 70px rgba(0, 0, 0, 0.72),
+        0 0 65px rgba(124, 92, 255, 0.28),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    .phone-shell.mode-engine {
+      box-shadow:
+        0 32px 70px rgba(0, 0, 0, 0.72),
+        0 0 72px rgba(59, 130, 246, 0.34),
+        inset 0 0 0 1px rgba(96, 165, 250, 0.18);
+    }
+
+    .phone-shell.mode-prompt {
+      box-shadow:
+        0 32px 70px rgba(0, 0, 0, 0.72),
+        0 0 72px rgba(61, 220, 132, 0.28),
+        inset 0 0 0 1px rgba(61, 220, 132, 0.18);
+    }
+
+    /* Omnibox Pulse on Mode Switch */
+    @keyframes omniboxPulse {
+      0% { border-color: rgba(148, 163, 255, 0.18); box-shadow: none; }
+      45% { border-color: rgba(167, 139, 250, 0.75); box-shadow: 0 0 18px rgba(124, 92, 255, 0.35); }
+      100% { border-color: rgba(148, 163, 255, 0.18); box-shadow: none; }
+    }
+
+    .omnibox.pulse {
+      animation: omniboxPulse 0.55s ease;
+    }
+
+    /* Download Row Horizontal Sheen Sweep on Hover */
+    .dl-row {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dl-row::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(108deg, transparent 25%, rgba(148, 163, 255, 0.09) 50%, transparent 75%);
+      transform: translateX(-115%);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .dl-row:hover::after {
+      transform: translateX(115%);
+    }
+
+    .dl-row.recommended {
+      animation: recBreathe 3.8s ease-in-out infinite;
+    }
+
+    @keyframes recBreathe {
+      0%, 100% { box-shadow: 0 10px 32px rgba(0, 0, 0, 0.28), 0 0 0 rgba(61, 220, 132, 0); }
+      50% { box-shadow: 0 12px 38px rgba(0, 0, 0, 0.36), 0 0 28px rgba(61, 220, 132, 0.18); }
+    }
+
+    /* Back to Top Gentle Bounce */
+    #back-to-top {
+      display: inline-block;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+    }
+
+    #back-to-top:hover {
+      transform: translateY(-3px);
+      color: #C4B5FD;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero::before,
+      .dl-row.recommended,
+      .engine-wave.animate,
+      .omnibox.pulse {
+        animation: none !important;
+      }
+      .hero-copy .eyebrow,
+      .hero-copy h1,
+      .hero-copy .hero-sub,
+      .hero-copy .hero-ctas,
+      .hero-copy .trust-row,
+      .mockup-stage {
+        animation: none !important;
+      }
+      .reveal {
+        filter: none !important;
+      }
+    }
+
+  
+    /* === Bug Fixes & Round 3 Visual Polish === */
+    section[id], #license {
+      scroll-margin-top: 96px;
+    }
+
+    /* Smooth navbar compacting when scrolled */
+    .navbar {
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, padding 0.25s ease, background 0.25s ease;
+    }
+    .navbar.scrolled {
+      padding: 8px 12px 8px 14px;
+      background: rgba(14, 18, 29, 0.86);
+    }
+
+    /* Keep crisp 2-column Bento grid on tablet/Canvas widths (760px-960px) */
+    @media (max-width: 960px) and (min-width: 681px) {
+      .bento-grid .span-7,
+      .bento-grid .span-5,
+      .bento-grid .span-6 {
+        grid-column: span 6;
+      }
+      .bento-grid .span-7:first-child {
+        grid-column: span 12;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .bento-grid .span-7,
+      .bento-grid .span-5,
+      .bento-grid .span-6,
+      .bento-grid .span-4,
+      .bento-grid .span-8 {
+        grid-column: span 12;
+      }
+    }
+
+    /* Subtle glowing accent aura behind section headers */
+    .section-head {
+      position: relative;
+    }
+    .section-head::before {
+      content: "";
+      position: absolute;
+      left: -30px;
+      top: -18px;
+      width: 240px;
+      height: 120px;
+      background: radial-gradient(ellipse at left center, rgba(124, 92, 255, 0.14), transparent 72%);
+      filter: blur(22px);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Bento Card subtle glowing corner dot & top accent line on hover */
+    .spotlight-card .card-accent-line {
+      position: absolute;
+      top: 0;
+      left: 14%;
+      right: 14%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.85), rgba(96, 165, 250, 0.85), transparent);
+      opacity: 0;
+      transform: scaleX(0.3);
+      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .spotlight-card:hover .card-accent-line {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    /* Staggered Bento pop-in when revealed */
+    .bento-grid .spotlight-card:nth-child(2) { transition-delay: 0.06s; }
+    .bento-grid .spotlight-card:nth-child(3) { transition-delay: 0.1s; }
+    .bento-grid .spotlight-card:nth-child(4) { transition-delay: 0.14s; }
+    .bento-grid .spotlight-card:nth-child(5) { transition-delay: 0.18s; }
+    .bento-grid .spotlight-card:nth-child(6) { transition-delay: 0.22s; }
+
+    /* Interactive Mini-Chip hover shimmer */
+    .mini-chip {
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .mini-chip:hover {
+      transform: translateY(-2px);
+      border-color: rgba(167, 139, 250, 0.48);
+      background: rgba(124, 92, 255, 0.14);
+      color: #F4F6FB;
+    }
+
+    /* Inline Bento Engine Status Flash */
+    @keyframes statusFlash {
+      0% { opacity: 0.25; transform: translateX(-6px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .inline-engine-status.flash {
+      animation: statusFlash 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Subtle floating motion on Bento Icons when card is hovered */
+    @keyframes iconHoverPulse {
+      0%, 100% { transform: scale(1.1) rotate(-3deg); }
+      50% { transform: scale(1.15) rotate(2deg); }
+    }
+    .spotlight-card:hover .bento-icon {
+      animation: iconHoverPulse 1.8s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spotlight-card:hover .bento-icon,
+      .inline-engine-status.flash {
+        animation: none !important;
+      }
+    }
+
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id=&quot;scroll-progress&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;aurora-bg&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;div class=&quot;aurora-blob blob-violet&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;aurora-blob blob-blue&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;aurora-blob blob-rust&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;dot-matrix&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+  &lt;canvas id=&quot;fx-canvas&quot; aria-hidden=&quot;true&quot;&gt;&lt;/canvas&gt;
+  &lt;div id=&quot;cursor-glow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+
+  &lt;!-- Floating Glass Navbar --&gt;
+  &lt;div class=&quot;nav-wrap&quot;&gt;
+    &lt;header class=&quot;navbar&quot; id=&quot;navbar&quot;&gt;
+      &lt;a href=&quot;#top&quot; class=&quot;brand&quot; aria-label=&quot;Aetherfox Home&quot;&gt;
+        &lt;span class=&quot;brand-icon&quot; id=&quot;nav-brand-icon&quot;&gt;
+          &lt;img src=&quot;https://raw.githubusercontent.com/Adyan06BD/Aetherfox/main/aetherfox-icon.png&quot; alt=&quot;Aetherfox logo&quot; onerror=&quot;this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;block&#39;;&quot; /&gt;
+          &lt;svg style=&quot;display:none&quot; width=&quot;22&quot; height=&quot;22&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
+            &lt;path d=&quot;M5 4l4.2 4.2a8.4 8.4 0 0 1 5.6 0L19 4l-.6 6.8a7 7 0 0 1-1.9 4.7L12 20l-4.5-4.5a7 7 0 0 1-1.9-4.7L5 4z&quot; fill=&quot;url(#foxGradNav)&quot; /&gt;
+            &lt;defs&gt;
+              &lt;linearGradient id=&quot;foxGradNav&quot; x1=&quot;5&quot; y1=&quot;4&quot; x2=&quot;19&quot; y2=&quot;20&quot; gradientUnits=&quot;userSpaceOnUse&quot;&gt;
+                &lt;stop stop-color=&quot;#A78BFA&quot; /&gt;
+                &lt;stop offset=&quot;1&quot; stop-color=&quot;#5865F2&quot; /&gt;
+              &lt;/linearGradient&gt;
+            &lt;/defs&gt;
+          &lt;/svg&gt;
+        &lt;/span&gt;
+        &lt;span&gt;Aetherfox&lt;/span&gt;
+        &lt;span class=&quot;version-pill&quot;&gt;v2.1.5&lt;/span&gt;
+      &lt;/a&gt;
 
       <nav class="nav-links" aria-label="Primary">
         <span class="nav-active-pill" id="nav-active-pill" aria-hidden="true"></span>
@@ -2044,69 +2400,69 @@
         </button>
       </div>
     </header>
-  </div>
+  &lt;/div&gt;
 
-  <div class="mobile-menu" id="mobile-menu" aria-label="Mobile Navigation">
-    <a href="#features">Features</a>
-    <a href="#engines">Engines</a>
-    <a href="#download">Download</a>
-    <a href="#privacy">Privacy</a>
-    <a href="#license">License</a>
-    <a href="https://github.com/Adyan06BD/Aetherfox" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-  </div>
+  &lt;div class=&quot;mobile-menu&quot; id=&quot;mobile-menu&quot; aria-label=&quot;Mobile Navigation&quot;&gt;
+    &lt;a href=&quot;#features&quot;&gt;Features&lt;/a&gt;
+    &lt;a href=&quot;#engines&quot;&gt;Engines&lt;/a&gt;
+    &lt;a href=&quot;#download&quot;&gt;Download&lt;/a&gt;
+    &lt;a href=&quot;#privacy&quot;&gt;Privacy&lt;/a&gt;
+    &lt;a href=&quot;#license&quot;&gt;License&lt;/a&gt;
+    &lt;a href=&quot;https://github.com/Adyan06BD/Aetherfox&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;GitHub Repository&lt;/a&gt;
+  &lt;/div&gt;
 
-  <main id="top">
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-copy reveal visible">
-            <div class="eyebrow">
-              <span class="eyebrow-dot" aria-hidden="true"></span>
-              <span>v2.1 Stable · Built with Rust</span>
-            </div>
-            <h1>
-              <span class="gradient-text">Two engines.<br />One Rust core.<br />Zero ads.</span>
-            </h1>
-            <p class="hero-sub">
+  &lt;main id=&quot;top&quot;&gt;
+    &lt;!-- Hero Section --&gt;
+    &lt;section class=&quot;hero&quot;&gt;
+      &lt;div class=&quot;container&quot;&gt;
+        &lt;div class=&quot;hero-grid&quot;&gt;
+          &lt;div class=&quot;hero-copy reveal visible&quot;&gt;
+            &lt;div class=&quot;eyebrow&quot;&gt;
+              &lt;span class=&quot;eyebrow-dot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+              &lt;span&gt;v2.1.5 Stable · Built with Rust&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;h1&gt;
+              &lt;span class=&quot;gradient-text&quot;&gt;Two engines.&lt;br /&gt;One Rust core.&lt;br /&gt;Zero ads.&lt;/span&gt;
+            &lt;/h1&gt;
+            &lt;p class=&quot;hero-sub&quot;&gt;
               Aetherfox combines Mozilla GeckoView and Chromium WebView inside a Material You 3 Android shell—with built-in uBlock Origin, Rust Shield filtering, and 100% on-device privacy.
-            </p>
-            <div class="hero-ctas">
-              <a href="#download" class="btn-primary">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 3v12"></path>
-                  <path d="m7 10 5 5 5-5"></path>
-                  <path d="M5 21h14"></path>
-                </svg>
+            &lt;/p&gt;
+            &lt;div class=&quot;hero-ctas&quot;&gt;
+              &lt;a href=&quot;#download&quot; class=&quot;btn-primary&quot;&gt;
+                &lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+                  &lt;path d=&quot;M12 3v12&quot;&gt;&lt;/path&gt;
+                  &lt;path d=&quot;m7 10 5 5 5-5&quot;&gt;&lt;/path&gt;
+                  &lt;path d=&quot;M5 21h14&quot;&gt;&lt;/path&gt;
+                &lt;/svg&gt;
                 Download for Android
-              </a>
-              <a href="https://github.com/Adyan06BD/Aetherfox" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.13-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
-                </svg>
+              &lt;/a&gt;
+              &lt;a href=&quot;https://github.com/Adyan06BD/Aetherfox&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;btn-secondary&quot;&gt;
+                &lt;svg width=&quot;17&quot; height=&quot;17&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;
+                  &lt;path d=&quot;M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.13-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z&quot;/&gt;
+                &lt;/svg&gt;
                 View on GitHub
-              </a>
-            </div>
-            <div class="trust-row">
-              <span class="trust-pill">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              &lt;/a&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;trust-row&quot;&gt;
+              &lt;span class=&quot;trust-pill&quot;&gt;
+                &lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot;&gt;&lt;polyline points=&quot;20 6 9 17 4 12&quot;&gt;&lt;/polyline&gt;&lt;/svg&gt;
                 No Telemetry
-              </span>
-              <span class="trust-pill">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              &lt;/span&gt;
+              &lt;span class=&quot;trust-pill&quot;&gt;
+                &lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot;&gt;&lt;polyline points=&quot;20 6 9 17 4 12&quot;&gt;&lt;/polyline&gt;&lt;/svg&gt;
                 No Accounts
-              </span>
-              <span class="trust-pill">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              &lt;/span&gt;
+              &lt;span class=&quot;trust-pill&quot;&gt;
+                &lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot;&gt;&lt;polyline points=&quot;20 6 9 17 4 12&quot;&gt;&lt;/polyline&gt;&lt;/svg&gt;
                 16 KB Page Aligned
-              </span>
-            </div>
-          </div>
+              &lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
 
           <!-- Interactive Phone Mockup -->
           <div class="mockup-stage reveal visible">
             <div class="phone-float" id="phone-float">
-              <div class="phone-shell" id="phone-shell">
+              <div class="phone-shell mode-home" id="phone-shell">
                 <div class="phone-screen">
                   <div class="phone-glare" aria-hidden="true"></div>
                   <div class="phone-statusbar">
@@ -2269,6 +2625,7 @@
         <div class="bento-grid">
           <!-- Wide Card 1: Dual-Engine -->
           <div class="spotlight-card span-7 reveal">
+            <span class="card-accent-line" aria-hidden="true"></span>
             <div class="bento-icon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
@@ -2290,6 +2647,7 @@
 
           <!-- Card 2: Native Rust Core -->
           <div class="spotlight-card span-5 reveal">
+            <span class="card-accent-line" aria-hidden="true"></span>
             <div class="bento-icon rust">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="4" y="4" width="16" height="16" rx="2"></rect>
@@ -2308,6 +2666,7 @@
 
           <!-- Card 3: Ad Shield -->
           <div class="spotlight-card span-5 reveal">
+            <span class="card-accent-line" aria-hidden="true"></span>
             <div class="bento-icon blue">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
@@ -2324,6 +2683,7 @@
 
           <!-- Card 4: On-Device Privacy -->
           <div class="spotlight-card span-7 reveal">
+            <span class="card-accent-line" aria-hidden="true"></span>
             <div class="bento-icon green">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="11" width="18" height="11" rx="2"></rect>
@@ -2343,6 +2703,7 @@
 
           <!-- Card 5: Video Player -->
           <div class="spotlight-card span-6 reveal">
+            <span class="card-accent-line" aria-hidden="true"></span>
             <div class="bento-icon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="4" width="20" height="16" rx="3"></rect>
@@ -2355,6 +2716,7 @@
 
           <!-- Card 6: Daily Driver Toolkit -->
           <div class="spotlight-card span-6 reveal">
+            <span class="card-accent-line" aria-hidden="true"></span>
             <div class="bento-icon blue">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"></path>
@@ -2370,7 +2732,8 @@
     <!-- Interactive Dual-Engine Explainer Band -->
     <section id="engines">
       <div class="container">
-        <div class="engine-band reveal">
+        <div class="engine-band reveal theme-gecko" id="engine-band">
+          <span class="engine-wave" id="engine-wave" aria-hidden="true"></span>
           <div class="engine-top">
             <div>
               <span class="section-kicker" style="margin-bottom:6px;">Dual-Engine Architecture</span>
@@ -2425,7 +2788,7 @@
     <section id="download">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-kicker">Download v2.1</span>
+          <span class="section-kicker">Download v2.1.5</span>
           <h2>Direct APK downloads for Android 8.0+</h2>
           <p>Choose the split APK matching your device architecture. Most modern phones use <code style="font-family:var(--font-mono); color:#C4B5FD;">arm64-v8a</code>.</p>
         </div>
@@ -2443,10 +2806,10 @@
             <span id="sha-label">Show</span>
           </button>
           <div class="sha-body-wrap"><div class="sha-body" id="sha-body">
-            <div>Aetherfox-v2.1-arm64-v8a.apk   → Run: sha256sum Aetherfox-v2.1-arm64-v8a.apk</div>
-            <div>Aetherfox-v2.1-armeabi-v7a.apk → Run: sha256sum Aetherfox-v2.1-armeabi-v7a.apk</div>
-            <div>Aetherfox-v2.1-x86_64.apk      → Run: sha256sum Aetherfox-v2.1-x86_64.apk</div>
-            <div>Aetherfox-v2.1-x86.apk         → Run: sha256sum Aetherfox-v2.1-x86.apk</div>
+            <div>Aetherfox-v2.1.5-arm64-v8a.apk   → Run: sha256sum Aetherfox-v2.1.5-arm64-v8a.apk</div>
+            <div>Aetherfox-v2.1.5-armeabi-v7a.apk → Run: sha256sum Aetherfox-v2.1.5-armeabi-v7a.apk</div>
+            <div>Aetherfox-v2.1.5-x86_64.apk      → Run: sha256sum Aetherfox-v2.1.5-x86_64.apk</div>
+            <div>Aetherfox-v2.1.5-x86.apk         → Run: sha256sum Aetherfox-v2.1.5-x86.apk</div>
           </div></div>
         </div>
 
@@ -2457,19 +2820,19 @@
             <line x1="12" y1="8" x2="12.01" y2="8"></line>
           </svg>
           <span>Already installed? Check for updates anytime in <strong>Settings → Updates</strong>.</span>
-          <a href="https://github.com/Adyan06BD/Aetherfox/releases/tag/v2.1" target="_blank" rel="noopener noreferrer" style="color:#93C5FD; text-decoration:underline; text-underline-offset:3px;">View v2.1 Release Notes</a>
+          <a href="https://github.com/Adyan06BD/Aetherfox/releases" target="_blank" rel="noopener noreferrer" style="color:#93C5FD; text-decoration:underline; text-underline-offset:3px;">View v2.1.5 Release Notes</a>
         </div>
       </div>
     </section>
 
-    <!-- What's New in v2.1 -->
+    <!-- What's New in v2.1.5 -->
     <section style="padding-top:20px;">
       <div class="container">
         <div class="changelog-card open reveal" id="changelog-card">
           <button class="changelog-header" id="changelog-toggle" type="button" aria-expanded="true">
             <div>
               <span class="section-kicker" style="margin-bottom:4px;">Release Notes</span>
-              <h2 style="font-family:var(--font-display); font-size:1.5rem; margin:0;">What's New in v2.1</h2>
+              <h2 style="font-family:var(--font-display); font-size:1.5rem; margin:0;">What's New in v2.1.5</h2>
             </div>
             <svg class="changelog-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
@@ -2550,35 +2913,35 @@
         </div>
       </div>
     </section>
-  </main>
+  &lt;/main&gt;
 
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <div class="brand">
-            <span class="brand-icon" style="width:26px; height:26px;">
-              <img src="https://raw.githubusercontent.com/Adyan06BD/Aetherfox/main/aetherfox-icon.png" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <svg style="display:none" width="18" height="18" viewBox="0 0 24 24" fill="#A78BFA"><path d="M5 4l4.2 4.2a8.4 8.4 0 0 1 5.6 0L19 4l-.6 6.8a7 7 0 0 1-1.9 4.7L12 20l-4.5-4.5a7 7 0 0 1-1.9-4.7L5 4z"/></svg>
-            </span>
-            <span>Aetherfox</span>
-            <span class="version-pill">v2.1</span>
-          </div>
-          <div class="footer-meta">
-            <span>Made in Bangladesh 🇧🇩</span>
-            <span>·</span>
-            <span>Lead Developer: Adyan Rahman Zayan</span>
-            <span>·</span>
-            <a href="https://forgebd.lip-bd.workers.dev" target="_blank" rel="noopener noreferrer" class="forgebd-badge">
-              <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">
-                <circle cx="6" cy="6" r="5.5" fill="#006A4E"></circle>
-                <circle cx="5.4" cy="6" r="2.6" fill="#F42A41"></circle>
-              </svg>
+  &lt;!-- Footer --&gt;
+  &lt;footer&gt;
+    &lt;div class=&quot;container&quot;&gt;
+      &lt;div class=&quot;footer-inner&quot;&gt;
+        &lt;div class=&quot;footer-brand&quot;&gt;
+          &lt;div class=&quot;brand&quot;&gt;
+            &lt;span class=&quot;brand-icon&quot; style=&quot;width:26px; height:26px;&quot;&gt;
+              &lt;img src=&quot;https://raw.githubusercontent.com/Adyan06BD/Aetherfox/main/aetherfox-icon.png&quot; alt=&quot;&quot; onerror=&quot;this.style.display=&#39;none&#39;; this.nextElementSibling.style.display=&#39;block&#39;;&quot; /&gt;
+              &lt;svg style=&quot;display:none&quot; width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;#A78BFA&quot;&gt;&lt;path d=&quot;M5 4l4.2 4.2a8.4 8.4 0 0 1 5.6 0L19 4l-.6 6.8a7 7 0 0 1-1.9 4.7L12 20l-4.5-4.5a7 7 0 0 1-1.9-4.7L5 4z&quot;/&gt;&lt;/svg&gt;
+            &lt;/span&gt;
+            &lt;span&gt;Aetherfox&lt;/span&gt;
+            &lt;span class=&quot;version-pill&quot;&gt;v2.1.5&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;footer-meta&quot;&gt;
+            &lt;span&gt;Made in Bangladesh 🇧🇩&lt;/span&gt;
+            &lt;span&gt;·&lt;/span&gt;
+            &lt;span&gt;Lead Developer: Adyan Rahman Zayan&lt;/span&gt;
+            &lt;span&gt;·&lt;/span&gt;
+            &lt;a href=&quot;https://forgebd.lip-bd.workers.dev&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;forgebd-badge&quot;&gt;
+              &lt;svg width=&quot;10&quot; height=&quot;10&quot; viewBox=&quot;0 0 12 12&quot; aria-hidden=&quot;true&quot;&gt;
+                &lt;circle cx=&quot;6&quot; cy=&quot;6&quot; r=&quot;5.5&quot; fill=&quot;#006A4E&quot;&gt;&lt;/circle&gt;
+                &lt;circle cx=&quot;5.4&quot; cy=&quot;6&quot; r=&quot;2.6&quot; fill=&quot;#F42A41&quot;&gt;&lt;/circle&gt;
+              &lt;/svg&gt;
               ForgeBD
-            </a>
-          </div>
-        </div>
+            &lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
 
         <div class="footer-links">
           <a href="https://github.com/Adyan06BD/Aetherfox" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -2589,78 +2952,78 @@
         </div>
       </div>
     </div>
-  </footer>
+  &lt;/footer&gt;
 
-  <div id="toast" role="status" aria-live="polite">Copied to clipboard</div>
+  &lt;div id=&quot;toast&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;Copied to clipboard&lt;/div&gt;
 
-  <script>
+  &lt;script&gt;
     (function () {
-      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reducedMotion = window.matchMedia &amp;&amp; window.matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches;
 
-      // Scroll progress bar & navbar polish
-      const progress = document.getElementById('scroll-progress');
-      const navbar = document.getElementById('navbar');
-      window.addEventListener('scroll', () => {
+      // Scroll progress bar &amp; navbar polish
+      const progress = document.getElementById(&#39;scroll-progress&#39;);
+      const navbar = document.getElementById(&#39;navbar&#39;);
+      window.addEventListener(&#39;scroll&#39;, () =&gt; {
         const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
         const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        const pct = height > 0 ? Math.min(100, (scrollTop / height) * 100) : 0;
-        if (progress) progress.style.width = pct + '%';
-        if (navbar) navbar.classList.toggle('scrolled', scrollTop > 24);
+        const pct = height &gt; 0 ? Math.min(100, (scrollTop / height) * 100) : 0;
+        if (progress) progress.style.width = pct + &#39;%&#39;;
+        if (navbar) navbar.classList.toggle(&#39;scrolled&#39;, scrollTop &gt; 24);
       }, { passive: true });
 
       // Mobile menu toggle
-      const mobileBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      if (mobileBtn && mobileMenu) {
-        mobileBtn.addEventListener('click', () => {
-          const open = mobileMenu.classList.toggle('open');
-          mobileBtn.setAttribute('aria-expanded', String(open));
+      const mobileBtn = document.getElementById(&#39;mobile-menu-btn&#39;);
+      const mobileMenu = document.getElementById(&#39;mobile-menu&#39;);
+      if (mobileBtn &amp;&amp; mobileMenu) {
+        mobileBtn.addEventListener(&#39;click&#39;, () =&gt; {
+          const open = mobileMenu.classList.toggle(&#39;open&#39;);
+          mobileBtn.setAttribute(&#39;aria-expanded&#39;, String(open));
         });
-        mobileMenu.querySelectorAll('a').forEach(link => {
-          link.addEventListener('click', () => {
-            mobileMenu.classList.remove('open');
-            mobileBtn.setAttribute('aria-expanded', 'false');
+        mobileMenu.querySelectorAll(&#39;a&#39;).forEach(link =&gt; {
+          link.addEventListener(&#39;click&#39;, () =&gt; {
+            mobileMenu.classList.remove(&#39;open&#39;);
+            mobileBtn.setAttribute(&#39;aria-expanded&#39;, &#39;false&#39;);
           });
         });
       }
 
       // Reveal on scroll via IntersectionObserver
-      const reveals = document.querySelectorAll('.reveal');
-      if (reducedMotion || !('IntersectionObserver' in window)) {
-        reveals.forEach(el => el.classList.add('visible'));
+      const reveals = document.querySelectorAll(&#39;.reveal&#39;);
+      if (reducedMotion || !(&#39;IntersectionObserver&#39; in window)) {
+        reveals.forEach(el =&gt; el.classList.add(&#39;visible&#39;));
       } else {
-        const observer = new IntersectionObserver((entries, obs) => {
-          entries.forEach((entry, idx) => {
+        const observer = new IntersectionObserver((entries, obs) =&gt; {
+          entries.forEach((entry, idx) =&gt; {
             if (entry.isIntersecting) {
-              setTimeout(() => entry.target.classList.add('visible'), idx * 45);
+              setTimeout(() =&gt; entry.target.classList.add(&#39;visible&#39;), idx * 45);
               obs.unobserve(entry.target);
             }
           });
         }, { threshold: 0.12 });
-        reveals.forEach(el => observer.observe(el));
+        reveals.forEach(el =&gt; observer.observe(el));
       }
 
       // Cursor spotlight borders on Bento cards
-      document.querySelectorAll('.spotlight-card').forEach(card => {
-        card.addEventListener('pointermove', (e) => {
+      document.querySelectorAll(&#39;.spotlight-card&#39;).forEach(card =&gt; {
+        card.addEventListener(&#39;pointermove&#39;, (e) =&gt; {
           const rect = card.getBoundingClientRect();
-          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
-          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+          card.style.setProperty(&#39;--mx&#39;, (e.clientX - rect.left) + &#39;px&#39;);
+          card.style.setProperty(&#39;--my&#39;, (e.clientY - rect.top) + &#39;px&#39;);
         });
       });
 
       // 3D Tilt on Phone Mockup
-      const phoneShell = document.getElementById('phone-shell');
-      const phoneFloat = document.getElementById('phone-float');
-      if (phoneShell && phoneFloat && !reducedMotion) {
-        phoneFloat.addEventListener('pointermove', (e) => {
+      const phoneShell = document.getElementById(&#39;phone-shell&#39;);
+      const phoneFloat = document.getElementById(&#39;phone-float&#39;);
+      if (phoneShell &amp;&amp; phoneFloat &amp;&amp; !reducedMotion) {
+        phoneFloat.addEventListener(&#39;pointermove&#39;, (e) =&gt; {
           const rect = phoneFloat.getBoundingClientRect();
           const px = (e.clientX - rect.left) / rect.width - 0.5;
           const py = (e.clientY - rect.top) / rect.height - 0.5;
           phoneShell.style.transform = `perspective(1200px) rotateX(${(-py * 10).toFixed(2)}deg) rotateY(${(px * 12).toFixed(2)}deg)`;
         });
-        phoneFloat.addEventListener('pointerleave', () => {
-          phoneShell.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
+        phoneFloat.addEventListener(&#39;pointerleave&#39;, () =&gt; {
+          phoneShell.style.transform = &#39;perspective(1200px) rotateX(0deg) rotateY(0deg)&#39;;
         });
       }
 
@@ -2669,68 +3032,68 @@
         const container = document.getElementById(containerId);
         const thumb = document.getElementById(thumbId);
         if (!container || !thumb) return;
-        const buttons = Array.from(container.querySelectorAll('.seg-btn'));
+        const buttons = Array.from(container.querySelectorAll(&#39;.seg-btn&#39;));
 
         function moveThumb(btn) {
-          thumb.style.width = btn.offsetWidth + 'px';
+          thumb.style.width = btn.offsetWidth + &#39;px&#39;;
           thumb.style.transform = `translateX(${btn.offsetLeft - 4}px)`;
         }
 
-        const active = container.querySelector('.seg-btn.active') || buttons[0];
+        const active = container.querySelector(&#39;.seg-btn.active&#39;) || buttons[0];
         if (active) {
-          requestAnimationFrame(() => moveThumb(active));
+          requestAnimationFrame(() =&gt; moveThumb(active));
         }
 
-        buttons.forEach(btn => {
-          btn.addEventListener('click', () => {
-            buttons.forEach(b => {
-              b.classList.remove('active');
-              b.setAttribute('aria-selected', 'false');
+        buttons.forEach(btn =&gt; {
+          btn.addEventListener(&#39;click&#39;, () =&gt; {
+            buttons.forEach(b =&gt; {
+              b.classList.remove(&#39;active&#39;);
+              b.setAttribute(&#39;aria-selected&#39;, &#39;false&#39;);
             });
-            btn.classList.add('active');
-            btn.setAttribute('aria-selected', 'true');
+            btn.classList.add(&#39;active&#39;);
+            btn.setAttribute(&#39;aria-selected&#39;, &#39;true&#39;);
             moveThumb(btn);
             onSelect(btn);
           });
         });
 
-        window.addEventListener('resize', () => {
-          const cur = container.querySelector('.seg-btn.active');
+        window.addEventListener(&#39;resize&#39;, () =&gt; {
+          const cur = container.querySelector(&#39;.seg-btn.active&#39;);
           if (cur) moveThumb(cur);
         });
       }
 
       // Mockup Preview Switcher
-      const panelEngine = document.getElementById('mock-panel-engine');
-      const panelPrompt = document.getElementById('mock-panel-prompt');
-      const mockUrl = document.getElementById('mock-url');
+      const panelEngine = document.getElementById(&#39;mock-panel-engine&#39;);
+      const panelPrompt = document.getElementById(&#39;mock-panel-prompt&#39;);
+      const mockUrl = document.getElementById(&#39;mock-url&#39;);
 
-      setupSegmented('mock-switcher', 'mock-thumb', (btn) => {
-        const mode = btn.getAttribute('data-mode');
-        panelEngine.classList.toggle('active', mode === 'engine');
-        panelPrompt.classList.toggle('active', mode === 'prompt');
+      setupSegmented(&#39;mock-switcher&#39;, &#39;mock-thumb&#39;, (btn) =&gt; {
+        const mode = btn.getAttribute(&#39;data-mode&#39;);
+        panelEngine.classList.toggle(&#39;active&#39;, mode === &#39;engine&#39;);
+        panelPrompt.classList.toggle(&#39;active&#39;, mode === &#39;prompt&#39;);
         if (mockUrl) {
-          mockUrl.textContent = mode === 'home'
-            ? 'aetherfox://home'
-            : mode === 'engine'
-              ? 'wikipedia.org · GeckoView'
-              : 'open.spotify.com/track/...';
+          mockUrl.textContent = mode === &#39;home&#39;
+            ? &#39;aetherfox://home&#39;
+            : mode === &#39;engine&#39;
+              ? &#39;wikipedia.org · GeckoView&#39;
+              : &#39;open.spotify.com/track/...&#39;;
         }
       });
 
       // Inline Bento Dual-Engine Toggle
       let bentoGecko = true;
-      const bentoStatus = document.getElementById('bento-engine-status');
-      const bentoToggle = document.getElementById('bento-engine-toggle');
-      if (bentoToggle && bentoStatus) {
-        bentoToggle.addEventListener('click', () => {
+      const bentoStatus = document.getElementById(&#39;bento-engine-status&#39;);
+      const bentoToggle = document.getElementById(&#39;bento-engine-toggle&#39;);
+      if (bentoToggle &amp;&amp; bentoStatus) {
+        bentoToggle.addEventListener(&#39;click&#39;, () =&gt; {
           bentoGecko = !bentoGecko;
           if (bentoGecko) {
-            bentoStatus.innerHTML = 'Current: <strong>GeckoView</strong> · uBlock Origin &amp; ETP active';
-            bentoToggle.textContent = 'Switch to Chromium →';
+            bentoStatus.innerHTML = &#39;Current: &lt;strong&gt;GeckoView&lt;/strong&gt; · uBlock Origin &amp;amp; ETP active&#39;;
+            bentoToggle.textContent = &#39;Switch to Chromium →&#39;;
           } else {
-            bentoStatus.innerHTML = 'Current: <strong style="color:#FB923C;">Chromium WebView</strong> · Rust Shield active';
-            bentoToggle.textContent = 'Switch to GeckoView →';
+            bentoStatus.innerHTML = &#39;Current: &lt;strong style=&quot;color:#FB923C;&quot;&gt;Chromium WebView&lt;/strong&gt; · Rust Shield active&#39;;
+            bentoToggle.textContent = &#39;Switch to GeckoView →&#39;;
           }
         });
       }
@@ -2738,86 +3101,86 @@
       // Dual-Engine Explainer Band Data
       const engineData = {
         gecko: {
-          title: 'Mozilla GeckoView',
-          desc: 'Ideal as your default daily engine for ad-free reading, extensions, and desktop-grade web rendering with full uBlock Origin parity across private tabs.',
-          metrics: ['uBlock Origin', 'MPL-2.0', 'Full Parity', 'Daily Browsing'],
+          title: &#39;Mozilla GeckoView&#39;,
+          desc: &#39;Ideal as your default daily engine for ad-free reading, extensions, and desktop-grade web rendering with full uBlock Origin parity across private tabs.&#39;,
+          metrics: [&#39;uBlock Origin&#39;, &#39;MPL-2.0&#39;, &#39;Full Parity&#39;, &#39;Daily Browsing&#39;],
           bullets: [
-            'Built-in uBlock Origin runs in both normal and private tabs',
-            'Enhanced Tracking Protection blocks cross-site fingerprinting scripts',
-            'Desktop-grade font rendering, Reader Mode, and Save as PDF',
-            'Hardware-accelerated playback with background audio and PiP'
+            &#39;Built-in uBlock Origin runs in both normal and private tabs&#39;,
+            &#39;Enhanced Tracking Protection blocks cross-site fingerprinting scripts&#39;,
+            &#39;Desktop-grade font rendering, Reader Mode, and Save as PDF&#39;,
+            &#39;Hardware-accelerated playback with background audio and PiP&#39;
           ]
         },
         chromium: {
-          title: 'Chromium WebView',
-          desc: 'Switch to Chromium per-site whenever a web app expects Blink-specific APIs, with Rust Shield request interception protecting normal and private tabs.',
-          metrics: ['Rust Shield', 'BSD 3-Clause', 'Shielded', 'Web App Compat'],
+          title: &#39;Chromium WebView&#39;,
+          desc: &#39;Switch to Chromium per-site whenever a web app expects Blink-specific APIs, with Rust Shield request interception protecting normal and private tabs.&#39;,
+          metrics: [&#39;Rust Shield&#39;, &#39;BSD 3-Clause&#39;, &#39;Shielded&#39;, &#39;Web App Compat&#39;],
           bullets: [
-            'Maximum compatibility with complex banking, media, and web apps',
-            'Rust Shield request interception and tracking-parameter stripping',
-            'Instant per-site toggle directly from the browser controls',
-            'Shared bookmarks, Downloads store, and FileProvider APK installs'
+            &#39;Maximum compatibility with complex banking, media, and web apps&#39;,
+            &#39;Rust Shield request interception and tracking-parameter stripping&#39;,
+            &#39;Instant per-site toggle directly from the browser controls&#39;,
+            &#39;Shared bookmarks, Downloads store, and FileProvider APK installs&#39;
           ]
         }
       };
 
       function renderEngine(key) {
         const d = engineData[key] || engineData.gecko;
-        document.getElementById('engine-title').textContent = d.title;
-        document.getElementById('engine-desc').textContent = d.desc;
-        document.getElementById('engine-metric-1').textContent = d.metrics[0];
-        document.getElementById('engine-metric-2').textContent = d.metrics[1];
-        document.getElementById('engine-metric-3').textContent = d.metrics[2];
-        document.getElementById('engine-metric-4').textContent = d.metrics[3];
-        const ul = document.getElementById('engine-bullets');
-        ul.innerHTML = d.bullets.map(text => `
-          <li>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            <span>${text}</span>
-          </li>
-        `).join('');
+        document.getElementById(&#39;engine-title&#39;).textContent = d.title;
+        document.getElementById(&#39;engine-desc&#39;).textContent = d.desc;
+        document.getElementById(&#39;engine-metric-1&#39;).textContent = d.metrics[0];
+        document.getElementById(&#39;engine-metric-2&#39;).textContent = d.metrics[1];
+        document.getElementById(&#39;engine-metric-3&#39;).textContent = d.metrics[2];
+        document.getElementById(&#39;engine-metric-4&#39;).textContent = d.metrics[3];
+        const ul = document.getElementById(&#39;engine-bullets&#39;);
+        ul.innerHTML = d.bullets.map(text =&gt; `
+          &lt;li&gt;
+            &lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot;&gt;&lt;polyline points=&quot;20 6 9 17 4 12&quot;&gt;&lt;/polyline&gt;&lt;/svg&gt;
+            &lt;span&gt;${text}&lt;/span&gt;
+          &lt;/li&gt;
+        `).join(&#39;&#39;);
       }
 
-      renderEngine('gecko');
-      setupSegmented('engine-switcher', 'engine-thumb', (btn) => {
-        renderEngine(btn.getAttribute('data-engine'));
+      renderEngine(&#39;gecko&#39;);
+      setupSegmented(&#39;engine-switcher&#39;, &#39;engine-thumb&#39;, (btn) =&gt; {
+        renderEngine(btn.getAttribute(&#39;data-engine&#39;));
       });
 
       // Toast helper
-      const toast = document.getElementById('toast');
+      const toast = document.getElementById(&#39;toast&#39;);
       let toastTimer = null;
       function showToast(msg) {
         if (!toast) return;
         toast.textContent = msg;
-        toast.classList.add('show');
+        toast.classList.add(&#39;show&#39;);
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+        toastTimer = setTimeout(() =&gt; toast.classList.remove(&#39;show&#39;), 2200);
       }
 
       // Copy helper with execCommand fallback
       function copyText(text) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => {
-            showToast('Copied: ' + text);
-          }).catch(() => fallbackCopy(text));
+        if (navigator.clipboard &amp;&amp; navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() =&gt; {
+            showToast(&#39;Copied: &#39; + text);
+          }).catch(() =&gt; fallbackCopy(text));
         } else {
           fallbackCopy(text);
         }
       }
 
       function fallbackCopy(text) {
-        const ta = document.createElement('textarea');
+        const ta = document.createElement(&#39;textarea&#39;);
         ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
+        ta.style.position = &#39;fixed&#39;;
+        ta.style.opacity = &#39;0&#39;;
         document.body.appendChild(ta);
         ta.focus();
         ta.select();
         try {
-          document.execCommand('copy');
-          showToast('Copied: ' + text);
+          document.execCommand(&#39;copy&#39;);
+          showToast(&#39;Copied: &#39; + text);
         } catch (e) {
-          showToast('Unable to copy automatically');
+          showToast(&#39;Unable to copy automatically&#39;);
         }
         document.body.removeChild(ta);
       }
@@ -2825,110 +3188,110 @@
       // Smart Download List
       const apks = [
         {
-          arch: 'arm64-v8a',
-          file: 'Aetherfox-v2.1-arm64-v8a.apk',
-          hint: 'Modern 64-bit Android phones & tablets (2017+)',
-          url: 'https://github.com/Adyan06BD/Aetherfox/releases/download/v2.1/Aetherfox-v2.1-arm64-v8a.apk',
-          icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="6" y="2" width="12" height="20" rx="3"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>'
+          arch: &#39;arm64-v8a&#39;,
+          file: &#39;Aetherfox-v2.1.5-arm64-v8a.apk&#39;,
+          hint: &#39;Modern 64-bit Android phones &amp; tablets (2017+)&#39;,
+          url: &#39;https://github.com/Adyan06BD/Aetherfox/releases&#39;,
+          icon: &#39;&lt;svg width=&quot;20&quot; height=&quot;20&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot;&gt;&lt;rect x=&quot;6&quot; y=&quot;2&quot; width=&quot;12&quot; height=&quot;20&quot; rx=&quot;3&quot;&gt;&lt;/rect&gt;&lt;line x1=&quot;12&quot; y1=&quot;18&quot; x2=&quot;12.01&quot; y2=&quot;18&quot;&gt;&lt;/line&gt;&lt;/svg&gt;&#39;
         },
         {
-          arch: 'armeabi-v7a',
-          file: 'Aetherfox-v2.1-armeabi-v7a.apk',
-          hint: 'Older 32-bit Android phones & lightweight devices',
-          url: 'https://github.com/Adyan06BD/Aetherfox/releases/download/v2.1/Aetherfox-v2.1-armeabi-v7a.apk',
-          icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="4" width="14" height="16" rx="2"></rect><line x1="9" y1="16" x2="15" y2="16"></line></svg>'
+          arch: &#39;armeabi-v7a&#39;,
+          file: &#39;Aetherfox-v2.1.5-armeabi-v7a.apk&#39;,
+          hint: &#39;Older 32-bit Android phones &amp; lightweight devices&#39;,
+          url: &#39;https://github.com/Adyan06BD/Aetherfox/releases&#39;,
+          icon: &#39;&lt;svg width=&quot;20&quot; height=&quot;20&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot;&gt;&lt;rect x=&quot;5&quot; y=&quot;4&quot; width=&quot;14&quot; height=&quot;16&quot; rx=&quot;2&quot;&gt;&lt;/rect&gt;&lt;line x1=&quot;9&quot; y1=&quot;16&quot; x2=&quot;15&quot; y2=&quot;16&quot;&gt;&lt;/line&gt;&lt;/svg&gt;&#39;
         },
         {
-          arch: 'x86_64',
-          file: 'Aetherfox-v2.1-x86_64.apk',
-          hint: '64-bit emulators, Android-x86 & ChromeOS',
-          url: 'https://github.com/Adyan06BD/Aetherfox/releases/download/v2.1/Aetherfox-v2.1-x86_64.apk',
-          icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="13" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>'
+          arch: &#39;x86_64&#39;,
+          file: &#39;Aetherfox-v2.1.5-x86_64.apk&#39;,
+          hint: &#39;64-bit emulators, Android-x86 &amp; ChromeOS&#39;,
+          url: &#39;https://github.com/Adyan06BD/Aetherfox/releases&#39;,
+          icon: &#39;&lt;svg width=&quot;20&quot; height=&quot;20&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot;&gt;&lt;rect x=&quot;2&quot; y=&quot;4&quot; width=&quot;20&quot; height=&quot;13&quot; rx=&quot;2&quot;&gt;&lt;/rect&gt;&lt;line x1=&quot;8&quot; y1=&quot;21&quot; x2=&quot;16&quot; y2=&quot;21&quot;&gt;&lt;/line&gt;&lt;line x1=&quot;12&quot; y1=&quot;17&quot; x2=&quot;12&quot; y2=&quot;21&quot;&gt;&lt;/line&gt;&lt;/svg&gt;&#39;
         },
         {
-          arch: 'x86',
-          file: 'Aetherfox-v2.1-x86.apk',
-          hint: 'Legacy 32-bit emulators & Intel tablets',
-          url: 'https://github.com/Adyan06BD/Aetherfox/releases/download/v2.1/Aetherfox-v2.1-x86.apk',
-          icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect></svg>'
+          arch: &#39;x86&#39;,
+          file: &#39;Aetherfox-v2.1.5-x86.apk&#39;,
+          hint: &#39;Legacy 32-bit emulators &amp; Intel tablets&#39;,
+          url: &#39;https://github.com/Adyan06BD/Aetherfox/releases&#39;,
+          icon: &#39;&lt;svg width=&quot;20&quot; height=&quot;20&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot;&gt;&lt;rect x=&quot;4&quot; y=&quot;4&quot; width=&quot;16&quot; height=&quot;16&quot; rx=&quot;2&quot;&gt;&lt;/rect&gt;&lt;rect x=&quot;9&quot; y=&quot;9&quot; width=&quot;6&quot; height=&quot;6&quot;&gt;&lt;/rect&gt;&lt;/svg&gt;&#39;
         }
       ];
 
       function detectRecommendedArch() {
-        const ua = (navigator.userAgent || '').toLowerCase();
-        if (ua.includes('x86_64') || ua.includes('amd64')) return 'arm64-v8a';
-        if (ua.includes('armeabi-v7a') || ua.includes('armv7')) return 'armeabi-v7a';
-        return 'arm64-v8a';
+        const ua = (navigator.userAgent || &#39;&#39;).toLowerCase();
+        if (ua.includes(&#39;x86_64&#39;) || ua.includes(&#39;amd64&#39;)) return &#39;arm64-v8a&#39;;
+        if (ua.includes(&#39;armeabi-v7a&#39;) || ua.includes(&#39;armv7&#39;)) return &#39;armeabi-v7a&#39;;
+        return &#39;arm64-v8a&#39;;
       }
 
       const recommended = detectRecommendedArch();
-      const dlList = document.getElementById('download-list');
+      const dlList = document.getElementById(&#39;download-list&#39;);
       if (dlList) {
-        dlList.innerHTML = apks.map(item => {
+        dlList.innerHTML = apks.map(item =&gt; {
           const isRec = item.arch === recommended;
           return `
-            <div class="dl-row${isRec ? ' recommended' : ''}">
-              <div class="dl-icon" aria-hidden="true">${item.icon}</div>
-              <div>
-                <div class="dl-file">
-                  <span>${item.file}</span>
-                  ${isRec ? '<span class="rec-badge">Recommended</span>' : ''}
-                </div>
-                <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--muted-2); margin-top:2px;">ABI: ${item.arch}</div>
-              </div>
-              <div class="dl-hint">${item.hint}</div>
-              <div class="dl-actions">
-                <button class="copy-btn" type="button" data-copy="${item.file}">Copy name</button>
-                <a class="btn-primary btn-primary-sm" href="${item.url}" target="_blank" rel="noopener noreferrer">Download</a>
-              </div>
-            </div>
+            &lt;div class=&quot;dl-row${isRec ? &#39; recommended&#39; : &#39;&#39;}&quot;&gt;
+              &lt;div class=&quot;dl-icon&quot; aria-hidden=&quot;true&quot;&gt;${item.icon}&lt;/div&gt;
+              &lt;div&gt;
+                &lt;div class=&quot;dl-file&quot;&gt;
+                  &lt;span&gt;${item.file}&lt;/span&gt;
+                  ${isRec ? &#39;&lt;span class=&quot;rec-badge&quot;&gt;Recommended&lt;/span&gt;&#39; : &#39;&#39;}
+                &lt;/div&gt;
+                &lt;div style=&quot;font-family:var(--font-mono); font-size:0.74rem; color:var(--muted-2); margin-top:2px;&quot;&gt;ABI: ${item.arch}&lt;/div&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;dl-hint&quot;&gt;${item.hint}&lt;/div&gt;
+              &lt;div class=&quot;dl-actions&quot;&gt;
+                &lt;button class=&quot;copy-btn&quot; type=&quot;button&quot; data-copy=&quot;${item.file}&quot;&gt;Copy name&lt;/button&gt;
+                &lt;a class=&quot;btn-primary btn-primary-sm&quot; href=&quot;${item.url}&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Download&lt;/a&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
           `;
-        }).join('');
+        }).join(&#39;&#39;);
 
-        dlList.querySelectorAll('[data-copy]').forEach(btn => {
-          btn.addEventListener('click', () => copyText(btn.getAttribute('data-copy')));
+        dlList.querySelectorAll(&#39;[data-copy]&#39;).forEach(btn =&gt; {
+          btn.addEventListener(&#39;click&#39;, () =&gt; copyText(btn.getAttribute(&#39;data-copy&#39;)));
         });
       }
 
       // SHA-256 Toggle
-      const shaToggle = document.getElementById('sha-toggle');
-      const shaBody = document.getElementById('sha-body');
-      const shaLabel = document.getElementById('sha-label');
-      if (shaToggle && shaBody && shaLabel) {
-        shaToggle.addEventListener('click', () => {
-          const open = shaBody.classList.toggle('open');
-          shaToggle.setAttribute('aria-expanded', String(open));
-          shaLabel.textContent = open ? 'Hide' : 'Show';
+      const shaToggle = document.getElementById(&#39;sha-toggle&#39;);
+      const shaBody = document.getElementById(&#39;sha-body&#39;);
+      const shaLabel = document.getElementById(&#39;sha-label&#39;);
+      if (shaToggle &amp;&amp; shaBody &amp;&amp; shaLabel) {
+        shaToggle.addEventListener(&#39;click&#39;, () =&gt; {
+          const open = shaBody.classList.toggle(&#39;open&#39;);
+          shaToggle.setAttribute(&#39;aria-expanded&#39;, String(open));
+          shaLabel.textContent = open ? &#39;Hide&#39; : &#39;Show&#39;;
         });
       }
 
       // Changelog Collapse Toggle
-      const clCard = document.getElementById('changelog-card');
-      const clToggle = document.getElementById('changelog-toggle');
-      if (clCard && clToggle) {
-        clToggle.addEventListener('click', () => {
-          const open = clCard.classList.toggle('open');
-          clToggle.setAttribute('aria-expanded', String(open));
+      const clCard = document.getElementById(&#39;changelog-card&#39;);
+      const clToggle = document.getElementById(&#39;changelog-toggle&#39;);
+      if (clCard &amp;&amp; clToggle) {
+        clToggle.addEventListener(&#39;click&#39;, () =&gt; {
+          const open = clCard.classList.toggle(&#39;open&#39;);
+          clToggle.setAttribute(&#39;aria-expanded&#39;, String(open));
         });
       }
     
       // === Enhanced Interactive FX Engine ===
-      const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+      const finePointer = window.matchMedia &amp;&amp; window.matchMedia(&#39;(pointer: fine)&#39;).matches;
 
       // 1. Ambient Constellation Particle Canvas
-      const fxCanvas = document.getElementById('fx-canvas');
-      if (fxCanvas && !reducedMotion) {
-        const ctx = fxCanvas.getContext('2d');
+      const fxCanvas = document.getElementById(&#39;fx-canvas&#39;);
+      if (fxCanvas &amp;&amp; !reducedMotion) {
+        const ctx = fxCanvas.getContext(&#39;2d&#39;);
         let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
         let particles = [];
         let mouse = { x: -9999, y: -9999 };
         let animId = null;
 
         const palette = [
-          'rgba(124, 92, 255,',
-          'rgba(96, 165, 250,',
-          'rgba(167, 139, 250,',
-          'rgba(251, 146, 60,'
+          &#39;rgba(124, 92, 255,&#39;,
+          &#39;rgba(96, 165, 250,&#39;,
+          &#39;rgba(167, 139, 250,&#39;,
+          &#39;rgba(251, 146, 60,&#39;
         ];
 
         function resizeCanvas() {
@@ -2938,7 +3301,7 @@
           fxCanvas.height = Math.floor(h * dpr);
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           const count = Math.min(54, Math.max(22, Math.floor((w * h) / 28000)));
-          particles = Array.from({ length: count }, (_, i) => ({
+          particles = Array.from({ length: count }, (_, i) =&gt; ({
             x: Math.random() * w,
             y: Math.random() * h,
             vx: (Math.random() - 0.5) * 0.28,
@@ -2951,19 +3314,19 @@
 
         function drawParticles() {
           ctx.clearRect(0, 0, w, h);
-          for (let i = 0; i < particles.length; i++) {
+          for (let i = 0; i &lt; particles.length; i++) {
             const p = particles[i];
             p.x += p.vx;
             p.y += p.vy;
-            if (p.x < -10) p.x = w + 10;
-            if (p.x > w + 10) p.x = -10;
-            if (p.y < -10) p.y = h + 10;
-            if (p.y > h + 10) p.y = -10;
+            if (p.x &lt; -10) p.x = w + 10;
+            if (p.x &gt; w + 10) p.x = -10;
+            if (p.y &lt; -10) p.y = h + 10;
+            if (p.y &gt; h + 10) p.y = -10;
 
             const dx = mouse.x - p.x;
             const dy = mouse.y - p.y;
             const dist = Math.hypot(dx, dy);
-            if (dist < 140 && dist > 1) {
+            if (dist &lt; 140 &amp;&amp; dist &gt; 1) {
               const force = (140 - dist) / 140;
               p.x -= (dx / dist) * force * 0.55;
               p.y -= (dy / dist) * force * 0.55;
@@ -2971,18 +3334,18 @@
 
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = p.c + p.a.toFixed(2) + ')';
+            ctx.fillStyle = p.c + p.a.toFixed(2) + &#39;)&#39;;
             ctx.fill();
 
-            for (let j = i + 1; j < particles.length; j++) {
+            for (let j = i + 1; j &lt; particles.length; j++) {
               const q = particles[j];
               const d = Math.hypot(p.x - q.x, p.y - q.y);
-              if (d < 118) {
+              if (d &lt; 118) {
                 const lineA = ((1 - d / 118) * 0.14).toFixed(3);
                 ctx.beginPath();
                 ctx.moveTo(p.x, p.y);
                 ctx.lineTo(q.x, q.y);
-                ctx.strokeStyle = 'rgba(148, 163, 255,' + lineA + ')';
+                ctx.strokeStyle = &#39;rgba(148, 163, 255,&#39; + lineA + &#39;)&#39;;
                 ctx.lineWidth = 0.7;
                 ctx.stroke();
               }
@@ -2993,12 +3356,12 @@
 
         resizeCanvas();
         drawParticles();
-        window.addEventListener('resize', resizeCanvas, { passive: true });
-        window.addEventListener('pointermove', (e) => {
+        window.addEventListener(&#39;resize&#39;, resizeCanvas, { passive: true });
+        window.addEventListener(&#39;pointermove&#39;, (e) =&gt; {
           mouse.x = e.clientX;
           mouse.y = e.clientY;
         }, { passive: true });
-        document.addEventListener('visibilitychange', () => {
+        document.addEventListener(&#39;visibilitychange&#39;, () =&gt; {
           if (document.hidden) {
             if (animId) cancelAnimationFrame(animId);
             animId = null;
@@ -3009,10 +3372,10 @@
       }
 
       // 2. Smooth Cursor-Following Page Glow
-      const cursorGlow = document.getElementById('cursor-glow');
-      if (cursorGlow && finePointer && !reducedMotion) {
+      const cursorGlow = document.getElementById(&#39;cursor-glow&#39;);
+      if (cursorGlow &amp;&amp; finePointer &amp;&amp; !reducedMotion) {
         let gx = -500, gy = -500, tx = -500, ty = -500;
-        window.addEventListener('pointermove', (e) => {
+        window.addEventListener(&#39;pointermove&#39;, (e) =&gt; {
           tx = e.clientX;
           ty = e.clientY;
         }, { passive: true });
@@ -3026,140 +3389,297 @@
       }
 
       // 3. Phone Specular Glare Tracking + Subtle Scroll Parallax
-      if (phoneShell && phoneFloat && !reducedMotion) {
-        phoneFloat.addEventListener('pointermove', (e) => {
+      if (phoneShell &amp;&amp; phoneFloat &amp;&amp; !reducedMotion) {
+        phoneFloat.addEventListener(&#39;pointermove&#39;, (e) =&gt; {
           const rect = phoneFloat.getBoundingClientRect();
           const rx = ((e.clientX - rect.left) / rect.width) * 100;
           const ry = ((e.clientY - rect.top) / rect.height) * 100;
-          phoneShell.style.setProperty('--gx', rx.toFixed(1) + '%');
-          phoneShell.style.setProperty('--gy', ry.toFixed(1) + '%');
+          phoneShell.style.setProperty(&#39;--gx&#39;, rx.toFixed(1) + &#39;%&#39;);
+          phoneShell.style.setProperty(&#39;--gy&#39;, ry.toFixed(1) + &#39;%&#39;);
         });
       }
 
       // Interactive clicks inside Phone Mockup overlays
-      document.querySelectorAll('.mock-engine-row').forEach(row => {
-        row.addEventListener('click', () => {
-          const label = row.querySelector('div > div')?.textContent || 'Engine';
-          showToast('Mockup switched to ' + label);
-          document.querySelectorAll('.mock-engine-row').forEach(r => {
-            r.classList.add('alt');
-            const status = r.querySelector(':scope > span');
-            if (status) { status.textContent = 'Switch'; status.style.color = 'var(--muted)'; }
+      document.querySelectorAll(&#39;.mock-engine-row&#39;).forEach(row =&gt; {
+        row.addEventListener(&#39;click&#39;, () =&gt; {
+          const label = row.querySelector(&#39;div &gt; div&#39;)?.textContent || &#39;Engine&#39;;
+          showToast(&#39;Mockup switched to &#39; + label);
+          document.querySelectorAll(&#39;.mock-engine-row&#39;).forEach(r =&gt; {
+            r.classList.add(&#39;alt&#39;);
+            const status = r.querySelector(&#39;:scope &gt; span&#39;);
+            if (status) { status.textContent = &#39;Switch&#39;; status.style.color = &#39;var(--muted)&#39;; }
           });
-          row.classList.remove('alt');
-          const status = row.querySelector(':scope > span');
-          if (status) { status.textContent = 'ACTIVE'; status.style.color = '#3DDC84'; }
-          if (mockUrl) mockUrl.textContent = 'wikipedia.org · ' + label.replace(' WebView', '');
+          row.classList.remove(&#39;alt&#39;);
+          const status = row.querySelector(&#39;:scope &gt; span&#39;);
+          if (status) { status.textContent = &#39;ACTIVE&#39;; status.style.color = &#39;#3DDC84&#39;; }
+          if (mockUrl) mockUrl.textContent = &#39;wikipedia.org · &#39; + label.replace(&#39; WebView&#39;, &#39;&#39;);
         });
       });
 
-      const stayBtn = document.querySelector('.mock-btn-stay');
-      const openBtn = document.querySelector('.mock-btn-open');
-      if (stayBtn) stayBtn.addEventListener('click', () => showToast('Staying in Aetherfox browser'));
-      if (openBtn) openBtn.addEventListener('click', () => showToast('Handing off deep link to Spotify'));
+      const stayBtn = document.querySelector(&#39;.mock-btn-stay&#39;);
+      const openBtn = document.querySelector(&#39;.mock-btn-open&#39;);
+      if (stayBtn) stayBtn.addEventListener(&#39;click&#39;, () =&gt; showToast(&#39;Staying in Aetherfox browser&#39;));
+      if (openBtn) openBtn.addEventListener(&#39;click&#39;, () =&gt; showToast(&#39;Handing off deep link to Spotify&#39;));
 
       // 4. Bento Card Subtle 3D Micro-Tilt
-      if (finePointer && !reducedMotion) {
-        document.querySelectorAll('.spotlight-card').forEach(card => {
-          card.addEventListener('pointermove', (e) => {
+      if (finePointer &amp;&amp; !reducedMotion) {
+        document.querySelectorAll(&#39;.spotlight-card&#39;).forEach(card =&gt; {
+          card.addEventListener(&#39;pointermove&#39;, (e) =&gt; {
             const rect = card.getBoundingClientRect();
             const px = (e.clientX - rect.left) / rect.width - 0.5;
             const py = (e.clientY - rect.top) / rect.height - 0.5;
             card.style.transform = `perspective(900px) rotateX(${(-py * 3.6).toFixed(2)}deg) rotateY(${(px * 4.2).toFixed(2)}deg) translateY(-2px)`;
           });
-          card.addEventListener('pointerleave', () => {
-            card.style.transform = '';
+          card.addEventListener(&#39;pointerleave&#39;, () =&gt; {
+            card.style.transform = &#39;&#39;;
           });
         });
       }
 
-      // 5. Magnetic Buttons & Click Ripple
-      document.querySelectorAll('.btn-primary, .btn-secondary').forEach(btn => {
-        if (finePointer && !reducedMotion) {
-          btn.addEventListener('pointermove', (e) => {
+      // 5. Magnetic Buttons &amp; Click Ripple
+      document.querySelectorAll(&#39;.btn-primary, .btn-secondary&#39;).forEach(btn =&gt; {
+        if (finePointer &amp;&amp; !reducedMotion) {
+          btn.addEventListener(&#39;pointermove&#39;, (e) =&gt; {
             const rect = btn.getBoundingClientRect();
             const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.16;
             const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.2;
             btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(1.03)`;
           });
-          btn.addEventListener('pointerleave', () => {
-            btn.style.transform = '';
+          btn.addEventListener(&#39;pointerleave&#39;, () =&gt; {
+            btn.style.transform = &#39;&#39;;
           });
         }
-        btn.addEventListener('click', (e) => {
+        btn.addEventListener(&#39;click&#39;, (e) =&gt; {
           if (reducedMotion) return;
           const rect = btn.getBoundingClientRect();
           const size = Math.max(rect.width, rect.height);
-          const span = document.createElement('span');
-          span.className = 'btn-ripple';
-          span.style.width = span.style.height = size + 'px';
-          span.style.left = (e.clientX - rect.left - size / 2) + 'px';
-          span.style.top = (e.clientY - rect.top - size / 2) + 'px';
+          const span = document.createElement(&#39;span&#39;);
+          span.className = &#39;btn-ripple&#39;;
+          span.style.width = span.style.height = size + &#39;px&#39;;
+          span.style.left = (e.clientX - rect.left - size / 2) + &#39;px&#39;;
+          span.style.top = (e.clientY - rect.top - size / 2) + &#39;px&#39;;
           btn.appendChild(span);
-          setTimeout(() => span.remove(), 650);
+          setTimeout(() =&gt; span.remove(), 650);
         });
       });
 
       // 6. Active Navbar Sliding Pill on Scroll
-      const navPill = document.getElementById('nav-active-pill');
-      const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
-      const sectionIds = navLinks.map(a => a.getAttribute('href').slice(1));
+      const navPill = document.getElementById(&#39;nav-active-pill&#39;);
+      const navLinks = Array.from(document.querySelectorAll(&#39;.nav-links a[href^=&quot;#&quot;]&#39;));
+      const sectionIds = navLinks.map(a =&gt; a.getAttribute(&#39;href&#39;).slice(1));
 
       function updateNavPill(activeLink) {
         if (!navPill || !activeLink) return;
-        navPill.style.width = activeLink.offsetWidth + 'px';
+        navPill.style.width = activeLink.offsetWidth + &#39;px&#39;;
         navPill.style.transform = `translateX(${activeLink.offsetLeft}px)`;
-        navPill.style.opacity = '1';
-        navLinks.forEach(a => a.classList.toggle('active', a === activeLink));
+        navPill.style.opacity = &#39;1&#39;;
+        navLinks.forEach(a =&gt; a.classList.toggle(&#39;active&#39;, a === activeLink));
       }
 
-      if (navLinks.length && navPill) {
-        window.addEventListener('scroll', () => {
-          const y = window.scrollY + 180;
-          let current = null;
-          for (const id of sectionIds) {
-            const el = document.getElementById(id);
-            if (el && el.offsetTop <= y) current = id;
+      function syncNavSpy() {
+        if (!navLinks.length || !navPill) return;
+        const y = window.scrollY + 180;
+        let current = null;
+        let bestTop = -Infinity;
+        for (const id of sectionIds) {
+          const el = document.getElementById(id);
+          if (!el) continue;
+          const docTop = el.getBoundingClientRect().top + window.scrollY;
+          if (docTop &lt;= y &amp;&amp; docTop &gt;= bestTop) {
+            bestTop = docTop;
+            current = id;
           }
-          if (current) {
-            const match = navLinks.find(a => a.getAttribute('href') === '#' + current);
-            if (match) updateNavPill(match);
-          } else {
-            navPill.style.opacity = '0';
-            navLinks.forEach(a => a.classList.remove('active'));
-          }
-        }, { passive: true });
+        }
+        // Only highlight #license once scrolled well into the privacy/license block
+        const privacyEl = document.getElementById(&#39;privacy&#39;);
+        if (current === &#39;license&#39; &amp;&amp; privacyEl) {
+          const pTop = privacyEl.getBoundingClientRect().top + window.scrollY;
+          if (y &lt; pTop + 120) current = &#39;privacy&#39;;
+        }
+        if (current) {
+          const match = navLinks.find(a =&gt; a.getAttribute(&#39;href&#39;) === &#39;#&#39; + current);
+          if (match) updateNavPill(match);
+        } else {
+          navPill.style.opacity = &#39;0&#39;;
+          navLinks.forEach(a =&gt; a.classList.remove(&#39;active&#39;));
+        }
+      }
+
+      if (navLinks.length &amp;&amp; navPill) {
+        window.addEventListener(&#39;scroll&#39;, syncNavSpy, { passive: true });
+        window.addEventListener(&#39;resize&#39;, syncNavSpy, { passive: true });
+        requestAnimationFrame(syncNavSpy);
       }
 
       // 7. Upgrade SHA drawer toggle to animate via parent .open class
-      const shaDrawer = document.getElementById('sha-drawer');
-      if (shaToggle && shaDrawer) {
-        shaToggle.addEventListener('click', () => {
-          shaDrawer.classList.toggle('open');
+      const shaDrawer = document.getElementById(&#39;sha-drawer&#39;);
+      if (shaToggle &amp;&amp; shaDrawer) {
+        shaToggle.addEventListener(&#39;click&#39;, () =&gt; {
+          shaDrawer.classList.toggle(&#39;open&#39;);
         });
       }
 
       // 8. Smooth Engine Cross-Fade hook
-      const engDetailBox = document.getElementById('engine-detail-box');
-      const engMetaCard = document.getElementById('engine-meta-card');
+      const engDetailBox = document.getElementById(&#39;engine-detail-box&#39;);
+      const engMetaCard = document.getElementById(&#39;engine-meta-card&#39;);
       const origRenderEngine = renderEngine;
       renderEngine = function(key) {
         if (reducedMotion || !engDetailBox || !engMetaCard) {
           origRenderEngine(key);
           return;
         }
-        engDetailBox.classList.add('switching');
-        engMetaCard.classList.add('switching');
-        setTimeout(() => {
+        engDetailBox.classList.add(&#39;switching&#39;);
+        engMetaCard.classList.add(&#39;switching&#39;);
+        setTimeout(() =&gt; {
           origRenderEngine(key);
-          requestAnimationFrame(() => {
-            engDetailBox.classList.remove('switching');
-            engMetaCard.classList.remove('switching');
+          requestAnimationFrame(() =&gt; {
+            engDetailBox.classList.remove(&#39;switching&#39;);
+            engMetaCard.classList.remove(&#39;switching&#39;);
           });
         }, 140);
       };
 
+
+      // === Visual Effects &amp; Transition Polish (Round 2 JS) ===
+      // 1. Scroll-driven Parallax Depth on Aurora Blobs &amp; Hero Mockup
+      const auroraBg = document.querySelector(&#39;.aurora-bg&#39;);
+      const dotMatrix = document.querySelector(&#39;.dot-matrix&#39;);
+      if (!reducedMotion) {
+        let ticking = false;
+        window.addEventListener(&#39;scroll&#39;, () =&gt; {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(() =&gt; {
+            const sy = window.scrollY || 0;
+            if (auroraBg) auroraBg.style.transform = `translate3d(0, ${(sy * -0.06).toFixed(1)}px, 0)`;
+            if (dotMatrix) dotMatrix.style.transform = `translate3d(0, ${(sy * 0.04).toFixed(1)}px, 0)`;
+            ticking = false;
+          });
+        }, { passive: true });
+      }
+
+      // 2. Reactive Phone Shell Mode Aura + Omnibox Pulse
+      const omniboxEl = document.querySelector(&#39;.omnibox&#39;);
+      const mockBtns = document.querySelectorAll(&#39;#mock-switcher .seg-btn&#39;);
+      mockBtns.forEach(btn =&gt; {
+        btn.addEventListener(&#39;click&#39;, () =&gt; {
+          const mode = btn.getAttribute(&#39;data-mode&#39;) || &#39;home&#39;;
+          if (phoneShell) {
+            phoneShell.classList.remove(&#39;mode-home&#39;, &#39;mode-engine&#39;, &#39;mode-prompt&#39;);
+            phoneShell.classList.add(&#39;mode-&#39; + mode);
+          }
+          if (omniboxEl &amp;&amp; !reducedMotion) {
+            omniboxEl.classList.remove(&#39;pulse&#39;);
+            void omniboxEl.offsetWidth;
+            omniboxEl.classList.add(&#39;pulse&#39;);
+          }
+        });
+      });
+
+      // 3. Engine Band Accent Morph &amp; Radial Shockwave
+      const engineBandEl = document.getElementById(&#39;engine-band&#39;);
+      const engineWaveEl = document.getElementById(&#39;engine-wave&#39;);
+      document.querySelectorAll(&#39;#engine-switcher .seg-btn&#39;).forEach(btn =&gt; {
+        btn.addEventListener(&#39;click&#39;, () =&gt; {
+          const key = btn.getAttribute(&#39;data-engine&#39;) || &#39;gecko&#39;;
+          if (engineBandEl) {
+            engineBandEl.classList.toggle(&#39;theme-gecko&#39;, key === &#39;gecko&#39;);
+            engineBandEl.classList.toggle(&#39;theme-chromium&#39;, key === &#39;chromium&#39;);
+          }
+          if (engineWaveEl &amp;&amp; !reducedMotion) {
+            engineWaveEl.style.background = key === &#39;gecko&#39;
+              ? &#39;radial-gradient(circle, rgba(124, 92, 255, 0.34) 0%, rgba(59, 130, 246, 0.14) 45%, transparent 72%)&#39;
+              : &#39;radial-gradient(circle, rgba(251, 146, 60, 0.3) 0%, rgba(230, 81, 0, 0.12) 45%, transparent 72%)&#39;;
+            engineWaveEl.classList.remove(&#39;animate&#39;);
+            void engineWaveEl.offsetWidth;
+            engineWaveEl.classList.add(&#39;animate&#39;);
+          }
+        });
+      });
+
+
+      // === Round 3 Interactive Effects ===
+      // 1. Flash inline engine status inside Bento card on toggle
+      if (bentoToggle &amp;&amp; bentoStatus) {
+        bentoToggle.addEventListener(&#39;click&#39;, () =&gt; {
+          bentoStatus.classList.remove(&#39;flash&#39;);
+          void bentoStatus.offsetWidth;
+          bentoStatus.classList.add(&#39;flash&#39;);
+        });
+      }
+
+      // 2. Subtle floating spark burst overlay on CTA clicks
+      if (!reducedMotion) {
+        const sparkCanvas = document.createElement(&#39;canvas&#39;);
+        sparkCanvas.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+        sparkCanvas.style.cssText = &#39;position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1050;&#39;;
+        document.body.appendChild(sparkCanvas);
+        const sctx = sparkCanvas.getContext(&#39;2d&#39;);
+        let sparks = [];
+        let sRunning = false;
+
+        function sizeSparkCanvas() {
+          const sdpr = Math.min(window.devicePixelRatio || 1, 2);
+          sparkCanvas.width = Math.floor(window.innerWidth * sdpr);
+          sparkCanvas.height = Math.floor(window.innerHeight * sdpr);
+          sctx.setTransform(sdpr, 0, 0, sdpr, 0, 0);
+        }
+        sizeSparkCanvas();
+        window.addEventListener(&#39;resize&#39;, sizeSparkCanvas, { passive: true });
+
+        function spawnSparks(x, y, color) {
+          const count = 14;
+          for (let i = 0; i &lt; count; i++) {
+            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+            const speed = 1.6 + Math.random() * 2.8;
+            sparks.push({
+              x, y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              life: 1,
+              decay: 0.028 + Math.random() * 0.02,
+              r: 1.4 + Math.random() * 1.8,
+              color
+            });
+          }
+          if (!sRunning) {
+            sRunning = true;
+            requestAnimationFrame(drawSparks);
+          }
+        }
+
+        function drawSparks() {
+          sctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          sparks = sparks.filter(s =&gt; s.life &gt; 0.02);
+          for (const s of sparks) {
+            s.x += s.vx;
+            s.y += s.vy;
+            s.vx *= 0.94;
+            s.vy *= 0.94;
+            s.life -= s.decay;
+            sctx.globalAlpha = Math.max(0, s.life);
+            sctx.beginPath();
+            sctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            sctx.fillStyle = s.color;
+            sctx.fill();
+          }
+          sctx.globalAlpha = 1;
+          if (sparks.length) {
+            requestAnimationFrame(drawSparks);
+          } else {
+            sRunning = false;
+          }
+        }
+
+        document.querySelectorAll(&#39;.btn-primary, #engine-switcher .seg-btn, #bento-engine-toggle&#39;).forEach(el =&gt; {
+          el.addEventListener(&#39;click&#39;, (e) =&gt; {
+            const col = el.getAttribute(&#39;data-engine&#39;) === &#39;chromium&#39; ? &#39;#FB923C&#39; : &#39;#A78BFA&#39;;
+            spawnSparks(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, col);
+          });
+        });
+      }
+
     })();
-  </script>
-</body>
-</html>
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
