@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 264" width="100%" role="img" aria-labelledby="flow-title">
+  <title id="flow-title">Aetherfox Live Dual-Engine Request Pipeline</title>
+  <defs>
+    <clipPath id="af-flow-clip">
+      <rect x="2" y="2" width="896" height="260" rx="18" />
+    </clipPath>
+    <linearGradient id="af-flow-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0d18" />
+      <stop offset="100%" stop-color="#11162b" />
+    </linearGradient>
+    <linearGradient id="af-rust-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb923c" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#af-flow-clip)">
+    <rect x="2" y="2" width="896" height="260" fill="url(#af-flow-bg)" />
+
+    
+    <circle cx="28" cy="24" r="3.5" fill="#38bdf8">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite" />
+    </circle>
+    <text x="40" y="28" fill="#94a3b8" font-family="&#39;SFMono-Regular&#39;, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.6">HOW AETHERFOX ROUTES EVERY REQUEST</text>
+    <text x="872" y="28" text-anchor="end" fill="#64748b" font-family="&#39;SFMono-Regular&#39;, Consolas, monospace" font-size="10">ZERO-ALLOCATION SHIELD  •  DUAL ENGINE</text>
+
+    
+    <path id="p-in" d="M 206 136 L 296 136" fill="none" stroke="#334155" stroke-width="2" />
+    <path d="M 206 136 L 296 136" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 10" opacity="0.65">
+      <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.6s" repeatCount="indefinite" />
+    </path>
+
+    <path id="p-gecko" d="M 526 112 C 580 112, 580 86, 634 86" fill="none" stroke="#334155" stroke-width="2" />
+    <path d="M 526 112 C 580 112, 580 86, 634 86" fill="none" stroke="#ff7139" stroke-width="2" stroke-dasharray="6 10" opacity="0.7">
+      <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.5s" repeatCount="indefinite" />
+    </path>
+
+    <path id="p-chrom" d="M 526 160 C 580 160, 580 186, 634 186" fill="none" stroke="#334155" stroke-width="2" />
+    <path d="M 526 160 C 580 160, 580 186, 634 186" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 10" opacity="0.7">
+      <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.9s" repeatCount="indefinite" />
+    </path>
+
+    <path d="M 411 196 L 411 220" fill="none" stroke="#fb7185" stroke-width="1.8" stroke-dasharray="4 5" opacity="0.7" />
+
+    
+    <circle r="4.5" fill="#e9d5ff">
+      <animateMotion dur="1.6s" repeatCount="indefinite" path="M 206 136 L 296 136" />
+      <animate attributeName="opacity" values="0;1;1;0" dur="1.6s" repeatCount="indefinite" />
+    </circle>
+    <circle r="4.5" fill="#ff7139">
+      <animateMotion dur="1.8s" begin="0.3s" repeatCount="indefinite" path="M 526 112 C 580 112, 580 86, 634 86" />
+      <animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="0.3s" repeatCount="indefinite" />
+    </circle>
+    <circle r="4.5" fill="#38bdf8">
+      <animateMotion dur="2.1s" begin="0.9s" repeatCount="indefinite" path="M 526 160 C 580 160, 580 186, 634 186" />
+      <animate attributeName="opacity" values="0;1;1;0" dur="2.1s" begin="0.9s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="411" cy="196" r="3.8" fill="#fb7185">
+      <animate attributeName="cy" values="196;219" dur="1.5s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="1;0" dur="1.5s" repeatCount="indefinite" />
+    </circle>
+
+    
+    <g transform="translate(36, 94)">
+      <rect width="170" height="84" rx="14" fill="#13192e" stroke="#475569" stroke-width="1.4" />
+      <text x="85" y="34" text-anchor="middle" fill="#f1f5f9" font-family="&#39;Segoe UI&#39;, system-ui, sans-serif" font-size="13.5" font-weight="700">Tab Navigation</text>
+      <text x="85" y="54" text-anchor="middle" fill="#94a3b8" font-family="&#39;SFMono-Regular&#39;, Consolas, monospace" font-size="9.5">http(s)://</text>
+      <text x="85" y="69" text-anchor="middle" fill="#a78bfa" font-family="&#39;SFMono-Regular&#39;, Consolas, monospace" font-size="9.5">moz-extension://</text>
+    </g>
+
+    
+    <g transform="translate(296, 76)">
+      <rect width="230" height="120" rx="16" fill="#1a1330" stroke="url(#af-rust-stroke)" stroke-width="1.8" />
+      <text x="115" y="32" text-anchor="middle" fill="#fdba74" font-family="&#39;SFMono-Regular&#39;, Consolas, monospace" font-size="14" font-weight="700">aether_core (Rust)</text>
+      <text x="115" y="52" text-anchor="middle" fill="#cbd5e1" font-family="&#39;Segoe UI&#39;, system-ui, sans-serif" font-size="10.5">16 KB Page-Aligned Native Core</text>
+      <line x1="24" y1="64" x2="206" y2="64" stroke="#334155" stroke-width="1" />
+      <text x="115" y="82" text-anchor="middle" fill="#e2e8f0" font-family="&#39;Segoe UI&#39;, system-ui, sans-serif" font-size="10">Trackers &amp; Ads  •  Focus Mode</text>
+      <text x="115" y="99" text-anchor="middle" fill="#94a3b8" font-family="&#39;Segoe UI&#39;, system-ui, sans-serif" font-size="10">Param Strip  •  Phishing / Homograph</text>
+    </g>
+
+    
+    <g transform="translate(333, 222)">
+      <rect width="156" height="24" rx="12" fill="#2d1220" stroke="#fb7185" stroke-width="1" />
+      <text x="78" y="16" text-anchor="middle" fill="#fda4af" font-family="&#39;SFMono-Regular&#39;, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8">BLOCKED ON-DEVICE</text>
+    </g>
+
+    
+    <g transform="translate(634, 48)">
+      <rect width="230" height="76" rx="14" fill="#17162b" stroke="#ff7139" stroke-width="1.4" />
+      <circle cx="22" cy="27" r="4.5" fill="#ff7139">
+        <animate attributeName="opacity" values="1;0.45;1" dur="2.1s" repeatCount="indefinite" />
+      </circle>
+      <text x="36" y="31" fill="#f8fafc" font-family="&#39;Segoe UI&#39;, system-ui, sans-serif" font-size="14" font-weight="700">Mozilla GeckoView</text>
+      <text x="22" y="53" fill="#94a3b8" font-family="&#39;Segoe UI&#39;, system-ui, sans-serif" font-size="10.5">Primary Engine  •  uBlock &amp; Add-ons</text>
+    </g>
+
+    
+    <g transform="translate(634, 148)">
+      <rect width="230" height="76" rx="14" fill="#0f1d2e" stroke="#38bdf8" stroke-width="1.4" />
+      <circle cx="22" cy="27" r="4.5" fill="#38bdf8">
+        <animate attributeName="opacity" values="1;0.45;1" dur="2.5s" repeatCount="indefinite" />
+      </circle>
+      <text x="36" y="31" fill="#f8fafc" font-family="&#39;Segoe UI&#39;, system-ui, sans-serif" font-size="14" font-weight="700">Chromium WebView</text>
+      <text x="22" y="53" fill="#94a3b8" font-family="&#39;Segoe UI&#39;, system-ui, sans-serif" font-size="10.5">AUTO Switch  •  Per-Site Fallback</text>
+    </g>
+  </g>
+
+  <rect x="2" y="2" width="896" height="260" rx="18" fill="none" stroke="#26304c" stroke-width="1.4" />
+</svg>
