@@ -1,12 +1,10 @@
 <div align="center">
 
-<img src="./aetherfox-icon.png" width="88" alt="Aetherfox icon" />
+<img src="./aetherfox-icon.png" width="96" alt="Aetherfox icon" />
 
-<br />
+# Aetherfox
 
-<img src="./assets/aetherfox-hero.svg" width="100%" alt="Aetherfox — Dual-Engine Privacy Browser" />
-
-<br />
+**Dual-Engine Privacy Browser • GeckoView + Chromium + Rust**
 
 <p>
   <a href="https://github.com/Adyan06BD/Aetherfox/releases/latest">
@@ -22,11 +20,18 @@
   <img src="https://img.shields.io/github/stars/Adyan06BD/Aetherfox?style=for-the-badge&color=F59E0B" alt="Stars" />
 </p>
 
+<p>
+  <img src="https://img.shields.io/badge/Status-v2.1.5%20Frozen%20%E2%80%A2%20v3.0%20Blueprint-22C55E?style=flat-square" alt="Status" />
+  <img src="https://img.shields.io/badge/Core-16%20KB%20Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust Core" />
+  <img src="https://img.shields.io/badge/UI-Material%20You%203%20%2F%20Zen%20UI-4F378B?style=flat-square" alt="Material You 3 / Zen UI" />
+  <img src="https://img.shields.io/badge/License-Proprietary%20Freeware-1976D2?style=flat-square" alt="Proprietary Freeware" />
+</p>
+
 <a href="https://github.com/Adyan06BD/Aetherfox/releases/tag/v2.1.5"><img src="https://img.shields.io/badge/Download-v2.1.5%20APK-7C3AED?style=flat-square&logo=android&logoColor=white" alt="Download v2.1.5" /></a>
 &nbsp;
 <a href="https://forgebd.lip-bd.workers.dev"><img src="https://img.shields.io/badge/Website-forgebd.lip--bd.workers.dev-06B6D4?style=flat-square" alt="Official Website" /></a>
 &nbsp;
-<a href="https://github.com/Adyan06BD/Aetherfox/issues/new/choose"><img src="https://img.shields.io/badge/Report-Issue-EF4444?style=flat-square&logo=github&logoColor=white" alt="Report Issue" /></a>
+<a href="https://github.com/Adyan06BD/Aetherfox/issues/new"><img src="https://img.shields.io/badge/Report-Issue-EF4444?style=flat-square&logo=github&logoColor=white" alt="Report Issue" /></a>
 
 </div>
 
@@ -92,3 +97,49 @@ sha256sum app-arm64-v8a-release.apk
 
 # Windows (PowerShell)
 Get-FileHash .\app-arm64-v8a-release.apk -Algorithm SHA256
+```
+
+</details>
+
+<details>
+<summary><b>⚠️ Known Notes &amp; Preflight Hygiene</b></summary>
+
+<br />
+
+- Avoid enabling a second full ad-blocking extension (such as AdGuard AdBlocker) alongside built-in **uBlock Origin** to prevent Gecko extension-process contention or blank tabs on startup.
+- Some newly installed extension welcome or `Settings` (`moz-extension://`) tabs may open the Start Page in `v2.1.5` (scheduled for proper routing in `v3.0`).
+- `app-x86-release.apk` (`42 MB`) is smaller than the other splits; use `arm64-v8a`, `armeabi-v7a`, or `x86_64` where supported.
+- **Preflight (`v2.1.5`):** `11 passed, 0 warnings, 0 failed` · `FLAG_SECURE` balanced (`2 add / 2 clear`) · `0` `WebView.pauseTimers()` calls · `0` raw `file://` APK URIs.
+
+</details>
+
+---
+
+## Road to Aetherfox `v3.0`
+
+<img src="./assets/v3-roadmap-bar.svg" width="100%" alt="Road to Aetherfox v3.0 animated roadmap" />
+
+<details>
+<summary><b>📋 Expand Full v3.0 Phase Breakdown</b></summary>
+
+<br />
+
+| Phase | Status | Focus |
+| :--- | :---: | :--- |
+| **P0 • v2.1.5 Freeze** | `Completed` | Final `v2.x` reference snapshot &amp; bug-fix baseline |
+| **P1 • Teardown &amp; Blueprint** | `In Progress` | Browser teardown, feature cut list, state schema &amp; UI inventory |
+| **P2 • Modular Foundation** | `Up Next` | Clean module boundaries, single source of truth &amp; automated checks |
+| **P3 • Gecko &amp; Extensions** | `Planned` | Reliable cold start, native `moz-extension://` routing &amp; conflict awareness |
+| **P4 • Router &amp; Watchdog** | `Planned` | Crash/stall auto-failover, recovery card &amp; leak-free fullscreen/Game Mode |
+| **P5 • Rust Core &amp; Privacy** | `Planned` | Hardened `aether_core` port (`16 KB` aligned) &amp; full on-device privacy stack |
+| **P6 • Zen UI Rebuild** | `Planned` | Signature Material You 3 / Zen UI rebuilt cleanly across form factors |
+| **P7 • Benchmarks &amp; Launch** | `Planned` | Real-hardware benchmarks, public beta &amp; signed `v3.0` release APKs |
+| **Horizon • Beyond v3.0** | `Future` | Exploring **Aetherfox for Linux Desktop** with the shared Rust core |
+
+*Early living roadmap—no fixed release dates are promised.*
+
+</details>
+
+---
+
+<img src="./assets/footer-wave.svg" width="100%" alt="Built by ForgeBD — Adyan06BD" />
