@@ -63,7 +63,6 @@
 
 ## What's Inside `v2.1.5`
 
-| | |
 | :--- | :--- |
 | **⚡ Dual-Engine Switching**<br>Run sites on **GeckoView** or **Chromium WebView** via `AUTO`, `GECKO`, and `CHROMIUM` modes with per-site switching. | **🦀 Native Rust Core**<br>On-device request filtering, URL tracking-parameter stripping, Focus Mode blocking, and phishing/homograph checks. |
 | **🛡️ Built-In Shield &amp; Privacy**<br>Bundled **uBlock Origin**, HTTPS-Only Mode, DNS-over-HTTPS, Sec-GPC, WebRTC IP Guard, biometric private-tab lock, and `FLAG_SECURE` screenshot blocking. | **🎮 Game Mode &amp; Media**<br>Per-site Game Mode in the Site Shield sheet, autoplay support, Gecko pull-to-refresh disable, `-10s / +10s` double-tap seek, and cleaner wake-lock cleanup. |
