@@ -73,10 +73,10 @@
 
 | Architecture | File | Size | Best For |
 | :--- | :--- | :---: | :--- |
-| **ARM64** *(Recommended)* | `app-arm64-v8a-release.apk` | `214 MB` | Modern Android phones (2018+) |
-| **ARMv7** | `app-armeabi-v7a-release.apk` | `171 MB` | Older 32-bit Android devices |
-| **x86_64** | `app-x86_64-release.apk` | `234 MB` | 64-bit emulators, PCs &amp; Chromebooks |
-| **x86** | `app-x86-release.apk` | `42 MB` | Legacy 32-bit x86 *(see note below)* |
+| **ARM64** *(Recommended)* | `app-arm64-v8a-release.apk` | `213 MB` | Modern Android phones (2018+) |
+| **ARMv7** | `app-armeabi-v7a-release.apk` | `170 MB` | Older 32-bit Android devices |
+| **x86_64** | `app-x86_64-release.apk` | `233 MB` | 64-bit emulators, PCs &amp; Chromebooks |
+| **x86** | `app-x86-release.apk` | `41.5 MB` | Legacy 32-bit x86 *(see note below)* |
 
 <details>
 <summary><b>🔐 Verify SHA-256 Checksums</b></summary>
