@@ -1,0 +1,169 @@
+========================================================================
+                  AETHERFOX BROWSER LICENSE AGREEMENT
+========================================================================
+
+Proprietary freeware. Version 1.1, effective 27 December 2026. Copyright
+© 2026 Adyan Rahman Zayan (ForgeBD). All rights reserved.
+
+By installing or using Aetherfox, you agree to these terms. If you do
+not agree, do not install or use it.
+
+SUMMARY (the full terms below control)
+
+You may:
+  + Download official builds
+  + Install on devices you own or control
+  + Use for free, at home or at work
+  + Share links to official downloads
+
+You may not:
+  - Re-upload or mirror the APK
+  - Modify, repackage or re-sign
+  - Reverse engineer the proprietary code
+  - Sell or bundle it
+  - Rebrand it or claim authorship
+
+------------------------------------------------------------------------
+1. DEFINITIONS
+------------------------------------------------------------------------
+“Software” means the official Aetherfox Android app, including its APKs,
+Aether Core native library, interface, icons, documentation and updates.
+“Licensor” means Adyan Rahman Zayan, operating as ForgeBD. “You” means
+the person or organization using the Software.
+
+------------------------------------------------------------------------
+2. LICENSE GRANT
+------------------------------------------------------------------------
+The Licensor grants you a limited, non-exclusive, non-transferable,
+royalty-free license to install and run official, unmodified builds on
+devices you own or control. You may browse with it for personal or work
+purposes. This license does not let you sell or commercially distribute
+the Software.
+
+The Software is not open source. No license to the Licensor’s source
+code is granted.
+
+------------------------------------------------------------------------
+3. OWNERSHIP
+------------------------------------------------------------------------
+The Software is licensed, not sold. The Licensor keeps all rights in its
+original code, design, graphics, logo and the Aetherfox name. All rights
+not expressly granted are reserved. Third-party components belong to
+their own owners.
+
+------------------------------------------------------------------------
+4. RESTRICTIONS
+------------------------------------------------------------------------
+Unless the Licensor permits it in writing, you must not, and must not
+help others to:
+
+(a) copy, host, upload, mirror, rent, sublicense or redistribute the
+    Software. Official builds come only from the Licensor’s GitHub
+    Releases and website;
+
+(b) modify, patch, translate, repackage, re-sign or create derivative
+    works;
+
+(c) decompile, disassemble or reverse engineer it, except where the law
+    allows this despite this restriction;
+
+(d) sell it, bundle it with other products, or add advertising or
+    payment to it;
+
+(e) remove or alter copyright, license or trademark notices;
+
+(f) claim authorship, or use the Aetherfox name or logo in a way that
+    suggests endorsement or affiliation.
+
+------------------------------------------------------------------------
+5. THIRD-PARTY COMPONENTS
+------------------------------------------------------------------------
+The Software includes or uses open-source components under their own
+licenses, including Mozilla GeckoView (MPL-2.0; source:
+https://github.com/mozilla-firefox/firefox) and uBlock Origin (GPL-3.0;
+source: https://github.com/gorhill/uBlock). Android System WebView is
+provided by your device under its own terms. License texts and exact
+versions are listed in THIRD_PARTY_NOTICES.
+
+Those licenses override this Agreement for their components. Nothing
+here limits any right they give you to use, copy, modify, reverse
+engineer or redistribute those components. Aetherfox is not affiliated
+with or endorsed by Mozilla, Google or the uBlock Origin project.
+
+------------------------------------------------------------------------
+6. ACCEPTABLE USE
+------------------------------------------------------------------------
+You must not use the Software to break the law, attack or gain
+unauthorized access to systems, spread malware, or infringe other
+people’s rights. You are responsible for the sites you visit, the files
+you download and how you use them. Content blocking is not a guarantee
+of safety or privacy.
+
+------------------------------------------------------------------------
+7. FEEDBACK AND SECURITY REPORTS
+------------------------------------------------------------------------
+If you send ideas or bug reports, the Licensor may use them without
+payment or obligation. This does not transfer ownership of anything else
+of yours. Please do not publish details of a security flaw before the
+Licensor has had a reasonable chance to fix it. Contact the Licensor to
+arrange private disclosure.
+
+------------------------------------------------------------------------
+8. PRIVACY, ONLINE SERVICES AND AI
+------------------------------------------------------------------------
+Some features may send data to third-party services, which have their
+own terms. The Aetherfox privacy policy describes what data is handled.
+AI-generated content and interfaces can be wrong or incomplete. Check
+anything important before relying on it.
+
+------------------------------------------------------------------------
+9. UPDATES
+------------------------------------------------------------------------
+The Licensor may change or stop the Software and is not obliged to
+provide support or updates. New versions of this Agreement apply to
+releases that ship with them.
+
+------------------------------------------------------------------------
+10. NO WARRANTY
+------------------------------------------------------------------------
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE SOFTWARE IS PROVIDED “AS IS”
+AND “AS AVAILABLE”, WITHOUT ANY WARRANTY, EXPRESS OR IMPLIED, INCLUDING
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND
+NON-INFRINGEMENT. THERE IS NO PROMISE THAT IT WILL BE SECURE, ERROR-FREE
+OR UNINTERRUPTED.
+
+------------------------------------------------------------------------
+11. LIMITATION OF LIABILITY
+------------------------------------------------------------------------
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE LICENSOR IS NOT LIABLE FOR
+ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR
+FOR LOST DATA, LOST PROFITS, DEVICE DAMAGE OR BUSINESS INTERRUPTION,
+EVEN IF WARNED OF THEM. TOTAL LIABILITY IS LIMITED TO THE AMOUNT YOU
+PAID FOR THE SOFTWARE. NOTHING HERE EXCLUDES LIABILITY THAT CANNOT
+LAWFULLY BE EXCLUDED.
+
+------------------------------------------------------------------------
+12. TERMINATION
+------------------------------------------------------------------------
+This license ends automatically if you break its terms. You must then
+stop using the Software and delete your copies. Sections about
+ownership, third-party components, warranty, liability and law survive.
+Rights under third-party licenses are not affected.
+
+------------------------------------------------------------------------
+13. LAW AND GENERAL TERMS
+------------------------------------------------------------------------
+The laws of Bangladesh govern this Agreement, and the courts of Dhaka
+have jurisdiction, except where mandatory local law says otherwise. If a
+provision is unenforceable, the rest remains in force. Not enforcing a
+term does not waive it. This is the whole license for the Licensor’s
+parts of the Software.
+
+------------------------------------------------------------------------
+14. CONTACT
+------------------------------------------------------------------------
+Permissions and infringement reports:
+
+GitHub: https://github.com/Adyan06BD/Aetherfox
+
+Website: https://aetherfox.lip-bd.workers.dev/
