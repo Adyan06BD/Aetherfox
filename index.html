@@ -1817,6 +1817,237 @@
     .bg-orb-2 {
       background: radial-gradient(circle, var(--orb-tint, rgba(56, 225, 255, 0.22)) 0%, transparent 68%);
     }
+
+    /* In-Page Download Pop-Up Modal (Zero Redirect to GitHub) */
+    .dl-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .dl-modal.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .dl-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .dl-dialog {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 580px);
+      max-height: min(86vh, 680px);
+      overflow-y: auto;
+      background: #0C1426;
+      color: #F4F7FD;
+      border: 1px solid var(--glass-border-hi);
+      border-radius: 26px;
+      padding: clamp(1.3rem, 3vw, 1.85rem);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6), 0 0 60px var(--accent-glow);
+      transform: translate3d(0, 18px, 0) scale(0.96);
+      transition: transform 0.3s var(--ease);
+    }
+    .dl-modal.open .dl-dialog {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    [data-mode="light"] .dl-dialog {
+      background: #FFFFFF;
+      color: #0B1222;
+      border-color: rgba(15, 23, 42, 0.14);
+    }
+    .dl-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+    }
+    .dl-head h3 {
+      font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .dl-head p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+    .dl-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glass-border);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      transition: background 0.2s ease, transform 0.2s var(--spring);
+    }
+    .dl-close:hover { background: rgba(255, 255, 255, 0.16); transform: scale(1.06); }
+    [data-mode="light"] .dl-close { background: rgba(15, 23, 42, 0.06); color: #0B1222; }
+    .dl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .dl-item {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .dl-item:hover {
+      border-color: var(--glass-border-hi);
+      background: rgba(255, 255, 255, 0.065);
+    }
+    [data-mode="light"] .dl-item {
+      background: #F4F7FC;
+      border-color: rgba(15, 23, 42, 0.10);
+    }
+    .dl-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .dl-ver {
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+    .dl-badge {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.58rem;
+      border-radius: var(--r-pill);
+      background: var(--accent-soft);
+      color: var(--accent-hi);
+    }
+    .dl-badge.stable {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ADE80;
+    }
+    [data-mode="light"] .dl-badge.stable { color: #15803D; }
+    .dl-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .dl-assets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.15rem;
+    }
+    .dl-apk-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.56rem 1rem;
+      border-radius: var(--r-pill);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: background 0.2s ease, transform 0.2s var(--spring);
+    }
+    .dl-apk-btn:hover {
+      background: var(--accent-hi);
+      transform: translate3d(0, -1px, 0);
+    }
+    .dl-apk-btn.secondary {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid var(--glass-border-hi);
+      color: inherit;
+    }
+    [data-mode="light"] .dl-apk-btn.secondary {
+      background: #FFFFFF;
+      border-color: rgba(15, 23, 42, 0.16);
+    }
+    .dl-status {
+      text-align: center;
+      padding: 1.6rem 1rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .dl-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .dl-date {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+    }
+    .dl-spinner {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, 0.16);
+      border-top-color: var(--accent-hi);
+      animation: dlSpin 0.75s linear infinite;
+      margin: 0 auto 0.65rem;
+    }
+    @keyframes dlSpin { to { transform: rotate(360deg); } }
+    .dl-help {
+      margin-top: 0.95rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 0.72rem 0.95rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    [data-mode="light"] .dl-help {
+      background: #F4F7FC;
+      border-color: rgba(15, 23, 42, 0.10);
+    }
+    .dl-help summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .dl-help summary::-webkit-details-marker { display: none; }
+    .dl-help ol {
+      margin: 0.6rem 0 0 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      line-height: 1.5;
+    }
+    .dl-foot {
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      text-align: center;
+    }
   </style>
 </head>
 <body class="locked welcome-active">
@@ -1896,7 +2127,7 @@
             </div>
           </div>
         </div>
-        <a class="btn-primary nav-dl" href="#releases">Get Alpha1</a>
+        <a class="btn-primary nav-dl" href="#releases">Download</a>
         <button type="button" class="icon-btn burger" id="openDrawerBtn" aria-label="Open menu">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
@@ -2172,7 +2403,7 @@
       <div class="container">
         <div class="sec-head reveal">
           <span class="eyebrow">04 / Releases</span>
-          <h2 class="sec-title">Always download from the official source.</h2>
+          <h2 class="sec-title">Pick your version and download directly.</h2>
         </div>
 
         <div class="rel-grid">
@@ -2183,21 +2414,21 @@
               <p>Redesigned dual-engine experience with Quick Sheet controls, Quick Scratchpad, and updated FoxShield protection.</p>
             </div>
             <div class="alpha-warn" role="alert">
-              <strong>⚠️ Alpha1 Notice:</strong> This app is in Alpha 1. Some features or tools may not work yet, may be missing, or could cause occasional crashes. Share honest feedback below—or use v2.1.5 if you need daily stability.
+              <strong>⚠️ Alpha1 Notice:</strong> This is the newest test version. A few features are still being finished, so you may notice small bugs or crashes. If you want smooth everyday use, pick v2.1.5 instead.
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
-              <a class="btn-primary" href="https://github.com/Adyan06BD/Aetherfox/releases" target="_blank" rel="noopener noreferrer">Download on GitHub Releases ↗</a>
+              <button type="button" class="btn-primary" id="openDownloadModalBtn">Download Now</button>
               <a class="btn-ghost" href="#feedback">Leave feedback</a>
             </div>
           </article>
 
           <article class="rel-card reveal" style="--d: 80ms">
             <div>
-              <span class="rel-tag stable">Archived Stable · v2.1.5</span>
+              <span class="rel-tag stable">Recommended Stable · v2.1.5</span>
               <h3>Aetherfox v2.1.5</h3>
-              <p>Feature-frozen previous stable build for users who prefer reliability while v3.0-alpha1 is actively refined.</p>
+              <p>Best choice for everyday use — smooth, reliable, and safe to keep on your phone while the new version is tested.</p>
             </div>
-            <a class="btn-ghost" href="https://github.com/Adyan06BD/Aetherfox/releases" target="_blank" rel="noopener noreferrer" style="align-self:flex-start;">View v2.1.5 Archive ↗</a>
+            <button type="button" class="btn-ghost" id="openDownloadModalBtn2" style="align-self:flex-start;">Download Now</button>
           </article>
         </div>
       </div>
@@ -2223,7 +2454,7 @@
               <span>Is v3.0-alpha1 safe to install?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="faq-wrap"><div class="faq-inner"><p class="faq-copy">Yes when downloaded directly from official GitHub Releases. Because it is Alpha 1, expect occasional rough edges or missing tools; keep v2.1.5 if you need maximum daily stability.</p></div></div>
+            <div class="faq-wrap"><div class="faq-inner"><p class="faq-copy">Yes when downloaded directly from this website. Because it is a test version, a few features may still have small bugs—choose v2.1.5 if you want smooth everyday use.</p></div></div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-btn" aria-expanded="false">
@@ -2338,6 +2569,32 @@
       </div>
     </div>
   </footer>
+
+  <!-- DIRECT DOWNLOAD POP-UP MODAL -->
+  <div class="dl-modal" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="dlModalTitle" aria-hidden="true">
+    <div class="dl-backdrop" id="dlBackdrop"></div>
+    <div class="dl-dialog">
+      <div class="dl-head">
+        <div>
+          <h3 id="dlModalTitle">Download Aetherfox</h3>
+          <p>Not sure which file to pick? Tap <strong>Most Phones</strong> on your chosen version.</p>
+        </div>
+        <button type="button" class="dl-close" id="dlCloseBtn" aria-label="Close download window">×</button>
+      </div>
+      <div class="dl-list" id="dlList">
+        <div class="dl-status"><div class="dl-spinner" aria-hidden="true"></div>Loading the latest versions…</div>
+      </div>
+      <details class="dl-help">
+        <summary><span>First time installing an APK?</span><span>▾</span></summary>
+        <ol>
+          <li>Tap <strong>Most Phones (Recommended)</strong> to download the file.</li>
+          <li>When it finishes, open the downloaded file from your notifications or Downloads folder.</li>
+          <li>If Android asks, allow installs from your browser and tap <strong>Install</strong>.</li>
+        </ol>
+      </details>
+      <div class="dl-foot">Direct downloads · Official Aetherfox releases · Android 8.0+</div>
+    </div>
+  </div>
 
   <button type="button" class="to-top" id="toTopBtn" aria-label="Back to top">↑</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2797,6 +3054,135 @@
         const msg = document.getElementById("fbMsg").value.trim() || "(empty)";
         const ok = await copyTxt(`Aetherfox 3.0-alpha1 Feedback\nName: ${name}\nDevice: ${dev}\nCategory: ${cat}\nRating: ${rating}/5\n\n${msg}`);
         showToast(ok ? "Copied to clipboard" : "Could not copy");
+      });
+
+      /* 9. DIRECT DOWNLOAD POP-UP MODAL (Top 3 Releases, Direct APK Download) */
+      const dlModal = document.getElementById("downloadModal");
+      const dlList = document.getElementById("dlList");
+      let dlLoaded = false;
+
+      const friendlyNote = (rel) => {
+        const tag = (rel.tag_name || rel.name || "").toLowerCase();
+        if (tag.includes("3.0") || tag.includes("3.1") || rel.prerelease || tag.includes("alpha")) {
+          return "Newest test version with the new look. Some features are still being finished, so you may see small bugs or crashes.";
+        }
+        if (tag.includes("2.1.5")) {
+          return "Best choice for everyday use. Older look, but smooth, reliable, and safe to keep on your phone.";
+        }
+        if (tag.includes("2.1")) {
+          return "Older version kept here in case you prefer it over newer updates.";
+        }
+        return "Previous Android version. Tap a button below to start downloading right away.";
+      };
+
+      const niceApkInfo = (name) => {
+        const low = (name || "").toLowerCase();
+        if (low.includes("arm64")) return { label: "Most Phones (Recommended)", rank: 1 };
+        if (low.includes("universal")) return { label: "All Phones (Universal)", rank: 2 };
+        if (low.includes("armeabi") || low.includes("armv7") || low.includes("v7a")) return { label: "Older Phones (32-bit)", rank: 3 };
+        if (low.includes("x86_64") || low.includes("x86")) return { label: "Emulators & Intel Tablets", rank: 4 };
+        const cleanName = String(name || "Android APK")
+          .replace(/\.apk$/i, "")
+          .replace(/[-_]+/g, " ")
+          .trim()
+          .slice(0, 28);
+        return { label: cleanName || "Download APK", rank: 5 };
+      };
+
+      const formatSize = (bytes) => bytes ? ` · ${(bytes / (1024 * 1024)).toFixed(1)} MB` : "";
+      const formatDate = (iso) => {
+        if (!iso) return "";
+        try { return new Date(iso).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" }); }
+        catch { return ""; }
+      };
+
+      const loadReleases = async () => {
+        if (dlLoaded) return;
+        dlList.innerHTML = `<div class="dl-status"><div class="dl-spinner" aria-hidden="true"></div>Loading the 3 latest versions…</div>`;
+        try {
+          const res = await fetch("https://api.github.com/repos/Adyan06BD/Aetherfox/releases?per_page=3", {
+            headers: { "Accept": "application/vnd.github+json" }
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          if (!Array.isArray(data) || !data.length) throw new Error("Empty releases");
+
+          dlLoaded = true;
+          dlList.innerHTML = data.slice(0, 3).map((rel, idx) => {
+            const title = rel.name || rel.tag_name || `Version ${idx + 1}`;
+            const tagLow = (rel.tag_name || title).toLowerCase();
+            const isPre = Boolean(rel.prerelease) || tagLow.includes("alpha") || tagLow.includes("beta");
+            const badge = isPre ? "Test Version" : (tagLow.includes("2.1.5") ? "Best Daily" : "Older");
+            const dateStr = formatDate(rel.published_at);
+            const apks = (rel.assets || [])
+              .filter((a) => (a.name || "").toLowerCase().endsWith(".apk"))
+              .sort((a, b) => niceApkInfo(a.name).rank - niceApkInfo(b.name).rank);
+            const note = friendlyNote(rel);
+
+            const btns = apks.length
+              ? apks.map((a, i) => `
+                  <a class="dl-apk-btn ${i > 0 ? "secondary" : ""}" href="${esc(a.browser_download_url)}" download>
+                    ↓ ${esc(niceApkInfo(a.name).label)}${esc(formatSize(a.size))}
+                  </a>
+                `).join("")
+              : `<span style="font-size:0.78rem;color:var(--text-dim);">No APK file attached to this version yet.</span>`;
+
+            return `
+              <article class="dl-item">
+                <div class="dl-item-top">
+                  <span class="dl-ver">${esc(title)}</span>
+                  <div class="dl-meta">
+                    ${dateStr ? `<span class="dl-date">${esc(dateStr)}</span>` : ""}
+                    <span class="dl-badge ${isPre ? "" : "stable"}">${esc(badge)}</span>
+                  </div>
+                </div>
+                <p class="dl-note">${esc(note)}</p>
+                <div class="dl-assets">${btns}</div>
+              </article>
+            `;
+          }).join("");
+
+          dlList.querySelectorAll(".dl-apk-btn").forEach((btn) => {
+            btn.addEventListener("click", () => showToast("Starting APK download…"));
+          });
+        } catch {
+          dlList.innerHTML = `
+            <article class="dl-item">
+              <div class="dl-item-top">
+                <span class="dl-ver">Couldn't load versions right now</span>
+                <span class="dl-badge">Offline</span>
+              </div>
+              <p class="dl-note">Please check your internet connection and tap Retry to load the 3 latest versions right here.</p>
+              <div class="dl-assets">
+                <button type="button" class="dl-apk-btn" id="dlRetryBtn">Retry Loading</button>
+              </div>
+            </article>
+          `;
+          const retry = document.getElementById("dlRetryBtn");
+          if (retry) retry.addEventListener("click", () => { dlLoaded = false; loadReleases(); });
+        }
+      };
+
+      const openDlModal = () => {
+        dlModal.classList.add("open");
+        dlModal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("locked");
+        loadReleases();
+      };
+      const closeDlModal = () => {
+        dlModal.classList.remove("open");
+        dlModal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("locked");
+      };
+
+      ["openDownloadModalBtn", "openDownloadModalBtn2"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("click", openDlModal);
+      });
+      document.getElementById("dlCloseBtn").addEventListener("click", closeDlModal);
+      document.getElementById("dlBackdrop").addEventListener("click", closeDlModal);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && dlModal.classList.contains("open")) closeDlModal();
       });
     })();
   </script>
