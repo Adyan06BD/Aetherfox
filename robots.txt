@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aetherfox.lip-bd.workers.dev/sitemap.xml
