@@ -44,7 +44,7 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Layered Backdrop: Your bg.jpg + Subtle WebGL Fluid Shader + Logo Imprint -->
+  <!-- Layered Backdrop: bg.jpg + WebGL Fluid Shader + Logo Imprint -->
   <div class="stage-bg" aria-hidden="true">
     <img class="bg-photo" id="bgPhoto" src="./bg.jpg" alt="" />
     <canvas class="bg-shader" id="shaderCanvas"></canvas>
@@ -54,7 +54,7 @@
     <div class="bg-mask"></div>
   </div>
 
-  <!-- Minimal Floating Navigation Dock -->
+  <!-- Floating Glass Navigation Dock -->
   <header class="dock-wrap">
     <div class="dock">
       <a class="dock-brand" href="#top">
@@ -63,7 +63,6 @@
       </a>
 
       <nav class="dock-nav" aria-label="Main navigation">
-        <a href="#stage">Stage</a>
         <a href="#architecture">Engines</a>
         <a href="#status">Status</a>
         <a href="#feedback">Feedback</a>
@@ -85,113 +84,178 @@
   </header>
 
   <main id="top">
-    <!-- Hero: Precision Editorial Scale -->
+    <!-- Balanced 2-Column Hero with Realistic Aetherfox Phone UI (bugs from recording fixed) -->
     <section class="hero" id="hero">
       <div class="container">
-        <div class="hero-eyebrow hero-in">
-          <button class="live-chip" type="button" data-open-download>
-            <span class="pulse-dot"></span>
-            <span class="js-live-badge">Checking GitHub Releases…</span>
-          </button>
-          <span class="meta-text">Android 8.0+ · Free · No ads</span>
-        </div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-eyebrow hero-in">
+              <button class="live-chip" type="button" data-open-download>
+                <span class="pulse-dot"></span>
+                <span class="js-live-badge">Checking GitHub Releases…</span>
+              </button>
+              <span class="meta-text">Android 8.0+ · Free · No ads</span>
+            </div>
 
-        <h1 class="hero-display">
-          <span class="mask"><span class="mask-inner">Two engines.</span></span>
-          <span class="mask"><span class="mask-inner">One <em>honest</em> browser.</span></span>
-        </h1>
+            <h1 class="hero-display">
+              <span class="mask"><span class="mask-inner">Two engines.</span></span>
+              <span class="mask"><span class="mask-inner">One <em>honest</em> browser.</span></span>
+            </h1>
 
-        <p class="hero-lead hero-in">
-          Aetherfox pairs Mozilla GeckoView with Chromium WebView inside a single Android app—built with on-device Aether Shield filtering, local-only data, and zero telemetry. Created independently by Adyan Rahman Zayan under ForgeBD.
-        </p>
+            <p class="hero-lead hero-in">
+              Aetherfox pairs Mozilla GeckoView with Chromium WebView inside a single Android app—built with on-device Aether Shield filtering, Quick Scratchpad, Workspaces, and local-only browsing data. Created independently by Adyan Rahman Zayan under ForgeBD.
+            </p>
 
-        <div class="hero-row hero-in">
-          <button class="cta-pill cta-lg magnetic" type="button" data-open-download>
-            <span class="js-hero-dl">Download APK</span>
-            <span aria-hidden="true">↓</span>
-          </button>
-          <a class="ghost-pill cta-lg magnetic" href="https://github.com/Adyan06BD/Aetherfox" target="_blank" rel="noopener">
-            <span>Aetherfox Repo</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+            <div class="hero-row hero-in">
+              <button class="cta-pill cta-lg magnetic" type="button" data-open-download>
+                <span class="js-hero-dl">Download APK</span>
+                <span aria-hidden="true">↓</span>
+              </button>
+              <a class="ghost-pill cta-lg magnetic" href="https://github.com/Adyan06BD/Aetherfox" target="_blank" rel="noopener">
+                <span>Aetherfox Repo</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Realistic Interactive Android Mockup (modeled from real recording, with layout fixes) -->
+          <div class="hero-phone-col hero-in">
+            <div class="phone-tilt" id="phoneTilt">
+              <div class="phone-frame">
+                <div class="phone-screen">
+                  <div class="ph-status">
+                    <span>3:15</span>
+                    <span class="ph-notch" aria-hidden="true"></span>
+                    <span>5G · 100%</span>
+                  </div>
+
+                  <!-- Clean Single Top Bar (duplicate buttons fixed) -->
+                  <div class="ph-topbar">
+                    <span class="ph-shield-ico" id="phTopShield" aria-hidden="true">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z"/></svg>
+                    </span>
+                    <span class="ph-url" id="phUrl">New Tab</span>
+                    <span class="ph-engine-badge" id="phEngineBadge">Gecko</span>
+                  </div>
+
+                  <!-- SCREEN 1: HOME (clock spacing fixed, Aether Shield renamed) -->
+                  <div class="ph-view is-active" id="phHome">
+                    <div class="ph-clock-block">
+                      <div class="ph-clock">3:15 <span>AM</span></div>
+                      <div class="ph-date">Thursday, December 31</div>
+                      <div class="ph-weather">Clear · 19°</div>
+                    </div>
+
+                    <button class="ph-shield-card" type="button" id="phShieldCard">
+                      <span class="ph-sc-icon">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z"/></svg>
+                      </span>
+                      <span class="ph-sc-text">
+                        <strong>Aether Shield</strong>
+                        <small id="phShieldSub">Active · Ads &amp; trackers blocked</small>
+                      </span>
+                      <span class="ph-sc-state" id="phShieldPill">ON</span>
+                    </button>
+
+                    <div class="ph-scratch">
+                      <div class="ph-scratch-title">Quick Scratchpad</div>
+                      <div class="ph-scratch-hint">Type quick notes or copied text here…</div>
+                    </div>
+
+                    <div class="ph-section-row">
+                      <span>Shortcuts</span>
+                      <span class="ph-add">+ Add</span>
+                    </div>
+
+                    <div class="ph-shortcuts">
+                      <div class="ph-sc-tile"><span class="ph-tile-b">Y</span><div><strong>YouTube</strong><small>youtube.com</small></div></div>
+                      <div class="ph-sc-tile"><span class="ph-tile-b">G</span><div><strong>GitHub</strong><small>github.com</small></div></div>
+                      <div class="ph-sc-tile"><span class="ph-tile-b">W</span><div><strong>Wikipedia</strong><small>wikipedia.org</small></div></div>
+                      <div class="ph-sc-tile"><span class="ph-tile-b">D</span><div><strong>DuckDuckGo</strong><small>duckduckgo.com</small></div></div>
+                    </div>
+                  </div>
+
+                  <!-- SCREEN 2: QUICK SHEET (no EMERGENCY label) -->
+                  <div class="ph-view" id="phSheet">
+                    <div class="ph-sheet-box">
+                      <div class="ph-sheet-head">
+                        <div>
+                          <strong>Start Page</strong>
+                          <small id="phSheetEngine">Flow Engine · GeckoView</small>
+                        </div>
+                        <button class="ph-swap-btn" type="button" id="phSwapBtn">+ GECKO</button>
+                      </div>
+
+                      <div class="ph-pill-row">
+                        <button class="ph-mini-pill is-on" type="button" data-qpill>Shield</button>
+                        <button class="ph-mini-pill" type="button" data-qpill>Desktop</button>
+                        <button class="ph-mini-pill is-on" type="button" data-qpill>Dark</button>
+                        <button class="ph-mini-pill" type="button" data-qpill>Cinema</button>
+                      </div>
+
+                      <div class="ph-action-grid">
+                        <span>Bookmarks</span>
+                        <span>History</span>
+                        <span>Downloads</span>
+                        <span>Extensions</span>
+                        <span>Find</span>
+                        <span>Share</span>
+                        <span>Settings</span>
+                        <span>Color</span>
+                      </div>
+
+                      <div class="ph-layout-row">
+                        <button type="button" class="is-on" data-bar="dual">Dual</button>
+                        <button type="button" data-bar="top">Top</button>
+                        <button type="button" data-bar="bottom">Bottom</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- SCREEN 3: TAB DECK -->
+                  <div class="ph-view" id="phTabs">
+                    <div class="ph-deck-box">
+                      <div class="ph-deck-title">Tab Deck</div>
+                      <div class="ph-ws-row">
+                        <button type="button" class="is-on" data-ws>Personal</button>
+                        <button type="button" data-ws>Work</button>
+                        <button type="button" data-ws>Study</button>
+                      </div>
+                      <div class="ph-mode-row">
+                        <button type="button" class="is-on" data-tmode>Normal (1)</button>
+                        <button type="button" data-tmode>Private (0)</button>
+                      </div>
+                      <div class="ph-search-box">Search open tabs…</div>
+                      <div class="ph-tab-preview">
+                        <span class="ph-tab-site">YouTube</span>
+                        <small>m.youtube.com</small>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Clean Single Bottom Bar (no duplicate tab icon) -->
+                  <div class="ph-bottom">
+                    <button type="button" data-ph-tab="0" aria-label="Home" class="ph-nav-btn is-on">⌂</button>
+                    <button type="button" data-ph-tab="1" aria-label="Quick Sheet" class="ph-nav-btn">☰</button>
+                    <button type="button" data-ph-tab="2" aria-label="Tab Deck" class="ph-nav-btn ph-tab-count">1</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Screen Switcher below Phone -->
+            <div class="segmented" id="phSeg" role="tablist" aria-label="Aetherfox screen preview">
+              <span class="seg-glider three" id="phGlider" aria-hidden="true"></span>
+              <button class="seg-item is-active" type="button" role="tab" aria-selected="true" data-ph-tab="0">Home</button>
+              <button class="seg-item" type="button" role="tab" aria-selected="false" data-ph-tab="1">Quick Sheet</button>
+              <button class="seg-item" type="button" role="tab" aria-selected="false" data-ph-tab="2">Tab Deck</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Full-Width Interactive Browser Stage (Linear x Family) -->
-    <section class="section" id="stage">
-      <div class="container">
-        <div class="stage-shell reveal-node" id="stageShell">
-          <div class="stage-topbar">
-            <div class="traffic" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="stage-address">
-              <span class="shield-dot" id="stageShieldDot"></span>
-              <span class="mono" id="stageUrl">aetherfox.local/home</span>
-            </div>
-            <div class="stage-controls">
-              <div class="segmented" id="engineSeg" role="tablist" aria-label="Choose browser engine">
-                <span class="seg-glider" id="segGlider" aria-hidden="true"></span>
-                <button class="seg-item is-active" type="button" role="tab" aria-selected="true" data-engine="GeckoView">GeckoView</button>
-                <button class="seg-item" type="button" role="tab" aria-selected="false" data-engine="Chromium">Chromium</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="stage-body">
-            <div class="stage-left">
-              <div class="kicker">Interactive engine view</div>
-              <h2 id="stageTitle">GeckoView handles your daily reading with stricter privacy defaults.</h2>
-              <p class="muted" id="stageDesc">
-                Built on Mozilla’s independent rendering engine. When a banking portal, login form, or heavy web app expects Chrome behavior, flip that tab to Chromium WebView in one tap.
-              </p>
-              <div class="stage-toggles">
-                <button class="toggle-chip is-on" id="shieldChip" type="button">
-                  <span class="t-dot"></span>
-                  <span id="shieldChipLabel">Aether Shield: On</span>
-                </button>
-                <button class="toggle-chip" id="focusChip" type="button">
-                  <span class="t-dot"></span>
-                  <span id="focusChipLabel">Focus Mode: Off</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="stage-right">
-              <div class="mini-browser" id="miniBrowser">
-                <div class="mb-header">
-                  <img src="./aetherfox_logo.png" alt="" onerror="this.src='https://raw.githubusercontent.com/Adyan06BD/Aetherfox/main/aetherfox_logo.png';" />
-                  <span class="mono" id="mbEngineTag">ENGINE · GECKOVIEW</span>
-                </div>
-                <div class="mb-rows">
-                  <div class="mb-row">
-                    <span>Ad &amp; tracker filter</span>
-                    <strong id="mbFilter">Active</strong>
-                  </div>
-                  <div class="mb-row">
-                    <span>Video &amp; login allowlist</span>
-                    <strong>Protected</strong>
-                  </div>
-                  <div class="mb-row">
-                    <span>Browsing data</span>
-                    <strong>Local device only</strong>
-                  </div>
-                  <div class="mb-row">
-                    <span>Focus reading overlay</span>
-                    <strong id="mbFocus">Off</strong>
-                  </div>
-                </div>
-                <div class="mb-bottom">
-                  <span class="mono faint" id="mbStatus">Per-site control ready</span>
-                  <span class="mono" id="mbCompat">Privacy default</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Spatial Flow Diagram (Stripe-inspired) -->
+    <!-- Architecture Cards -->
     <section class="section" id="architecture">
       <div class="container">
         <div class="section-intro reveal-node">
@@ -209,13 +273,13 @@
           <article class="arch-card spot reveal-node">
             <span class="mono faint">02</span>
             <h3>Aether Shield</h3>
-            <p>On-device filtering for ads, trackers, and popups—with safe handling for media playback and OAuth sign-in flows, plus a per-site toggle.</p>
+            <p>On-device filtering for ads, trackers, and popups—with safe handling for video playback and sign-in flows, plus a per-site toggle.</p>
           </article>
 
           <article class="arch-card spot reveal-node">
             <span class="mono faint">03</span>
-            <h3>Multi-Form Android</h3>
-            <p>Built for Android 8.0+ across phones, tablets, Samsung DeX, ChromeOS, and Android TV with layouts that adapt cleanly to every screen.</p>
+            <h3>Workspaces &amp; Layouts</h3>
+            <p>Organize tabs across Personal, Work, and Study workspaces, and switch your navigation layout between Dual, Top, or Bottom anytime.</p>
           </article>
 
           <article class="arch-card spot reveal-node">
@@ -247,14 +311,14 @@
             </div>
             <div class="status-item">
               <strong>Android first</strong>
-              <p>Focusing on making Android solid before starting desktop builds.</p>
+              <p>Focusing on making Android solid across phones, tablets, DeX, ChromeOS, and Android TV before starting desktop builds.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Smart Feedback & Direct Contact Hub (Preserved & Upgraded) -->
+    <!-- Smart Feedback & Direct Contact Hub -->
     <section class="section" id="feedback">
       <div class="container">
         <div class="fb-layout">
@@ -334,7 +398,7 @@
     </div>
   </footer>
 
-  <!-- Direct Auto-Updating Download Sheet (Family-style spring) -->
+  <!-- Direct Auto-Updating Download Sheet -->
   <div class="overlay" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
     <div class="sheet">
       <div class="sheet-head">
@@ -371,8 +435,8 @@
       </div>
       <div class="cmd-list" id="cmdList">
         <button class="cmd-item" type="button" data-cmd="download"><span>Download latest APK</span><kbd>D</kbd></button>
-        <button class="cmd-item" type="button" data-cmd="stage"><span>Interactive engine stage</span><kbd>S</kbd></button>
         <button class="cmd-item" type="button" data-cmd="architecture"><span>Architecture overview</span><kbd>A</kbd></button>
+        <button class="cmd-item" type="button" data-cmd="status"><span>Honest status</span><kbd>S</kbd></button>
         <button class="cmd-item" type="button" data-cmd="feedback"><span>Send feedback / contact</span><kbd>F</kbd></button>
         <button class="cmd-item" type="button" data-cmd="theme"><span>Toggle light / dark mode</span><kbd>T</kbd></button>
         <a class="cmd-item" href="https://github.com/Adyan06BD/Aetherfox" target="_blank" rel="noopener"><span>Open Aetherfox GitHub Repo</span><kbd>↗</kbd></a>
@@ -381,12 +445,10 @@
     </div>
   </div>
 
-  <!-- Motion Libraries -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
 
-  <!-- Modular Aetherfox Scripts -->
   <script src="./shader.js" defer></script>
   <script src="./releases.js" defer></script>
   <script src="./motion.js" defer></script>
