@@ -1,26 +1,26 @@
 <!doctype html>
-<html lang="en" data-mode="midnight">
+<html lang="en" data-mode="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Aetherfox — Dual-Engine Android Browser</title>
-  <meta name="description" content="Aetherfox is an independent, free Android browser combining Mozilla GeckoView and Chromium WebView with built-in Aether Shield filtering and no ads or telemetry." />
+  <meta name="description" content="Aetherfox is an independent, free Android browser uniting Mozilla GeckoView and Chromium WebView with built-in Aether Shield filtering and local-only storage." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://aetherfox.lip-bd.workers.dev/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://aetherfox.lip-bd.workers.dev/" />
   <meta property="og:title" content="Aetherfox — Dual-Engine Android Browser" />
-  <meta property="og:description" content="An independent dual-engine Android browser with Mozilla GeckoView, Chromium WebView, and Aether Shield built in. Free, no ads, no tracking." />
+  <meta property="og:description" content="Mozilla GeckoView and Chromium WebView in one independent Android browser, with Aether Shield filtering and zero ads or telemetry." />
   <meta property="og:image" content="https://raw.githubusercontent.com/Adyan06BD/Aetherfox/main/aetherfox_logo.png" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://aetherfox.lip-bd.workers.dev/" />
   <meta name="twitter:title" content="Aetherfox — Dual-Engine Android Browser" />
-  <meta name="twitter:description" content="Dual-engine Android browser with GeckoView, Chromium WebView, and Aether Shield built in." />
+  <meta name="twitter:description" content="Dual-engine Android browser with Mozilla GeckoView, Chromium WebView, and Aether Shield built in." />
   <meta name="twitter:image" content="https://raw.githubusercontent.com/Adyan06BD/Aetherfox/main/aetherfox_logo.png" />
 
-  <meta name="theme-color" content="#080a0f" />
+  <meta name="theme-color" content="#05070c" />
 
   <script type="application/ld+json">
   {
@@ -40,39 +40,44 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Restored background + subtle Aetherfox logo imprint -->
-  <div class="backdrop" aria-hidden="true">
-    <img class="backdrop-img" id="backdropImg" src="./bg.jpg" alt="" />
-    <div class="backdrop-logo" id="backdropLogo">
+  <!-- Layered Backdrop: Your bg.jpg + Subtle WebGL Fluid Shader + Logo Imprint -->
+  <div class="stage-bg" aria-hidden="true">
+    <img class="bg-photo" id="bgPhoto" src="./bg.jpg" alt="" />
+    <canvas class="bg-shader" id="shaderCanvas"></canvas>
+    <div class="bg-mark" id="bgMark">
       <img src="./aetherfox_logo.png" alt="" onerror="this.src='https://raw.githubusercontent.com/Adyan06BD/Aetherfox/main/aetherfox_logo.png';" />
     </div>
-    <div class="backdrop-fade"></div>
+    <div class="bg-mask"></div>
   </div>
 
-  <!-- Minimal Fixed Header -->
-  <header class="header">
-    <div class="container header-row">
-      <a class="brand" href="#top">
-        <img class="brand-logo" src="./aetherfox_logo.png" alt="Aetherfox" onerror="this.src='https://raw.githubusercontent.com/Adyan06BD/Aetherfox/main/aetherfox_logo.png';" />
+  <!-- Minimal Floating Navigation Dock -->
+  <header class="dock-wrap">
+    <div class="dock">
+      <a class="dock-brand" href="#top">
+        <img src="./aetherfox_logo.png" alt="Aetherfox" onerror="this.src='https://raw.githubusercontent.com/Adyan06BD/Aetherfox/main/aetherfox_logo.png';" />
         <span>Aetherfox</span>
       </a>
 
-      <nav class="nav" aria-label="Primary">
-        <a href="#overview">Overview</a>
-        <a href="#engines">Engines</a>
+      <nav class="dock-nav" aria-label="Main navigation">
+        <a href="#stage">Stage</a>
+        <a href="#architecture">Engines</a>
         <a href="#status">Status</a>
         <a href="#feedback">Feedback</a>
       </nav>
 
-      <div class="header-actions">
-        <button class="mode-btn" id="modeToggle" type="button" aria-label="Switch light or dark appearance">
-          <span class="js-mode-label">Light</span>
+      <div class="dock-actions">
+        <button class="cmd-trigger" id="cmdOpenBtn" type="button" aria-label="Open command menu">
+          <span>Menu</span>
+          <kbd>⌘K</kbd>
         </button>
-        <button class="btn-solid btn-sm" type="button" data-open-download>
+        <button class="icon-btn" id="modeBtn" type="button" aria-label="Toggle light or dark mode">
+          <span class="js-mode-icon">◐</span>
+        </button>
+        <button class="cta-pill cta-sm" type="button" data-open-download>
           <span class="js-nav-dl">Download</span>
         </button>
       </div>
@@ -80,211 +85,238 @@
   </header>
 
   <main id="top">
-    <!-- Quiet Editorial Hero -->
-    <section class="hero" id="overview">
+    <!-- Hero: Precision Editorial Scale -->
+    <section class="hero" id="hero">
       <div class="container">
-        <div class="hero-meta reveal-up">
-          <button class="release-link" type="button" data-open-download>
-            <span class="dot"></span>
-            <span class="js-live-badge">Syncing GitHub Releases…</span>
+        <div class="hero-eyebrow hero-in">
+          <button class="live-chip" type="button" data-open-download>
+            <span class="pulse-dot"></span>
+            <span class="js-live-badge">Checking GitHub Releases…</span>
           </button>
-          <span class="sep">/</span>
-          <span>Android 8.0+</span>
-          <span class="sep">/</span>
-          <span>Free · No ads</span>
+          <span class="meta-text">Android 8.0+ · Free · No ads</span>
         </div>
 
-        <h1 class="hero-title reveal-up">
-          An honest Android browser built with <em>two engines</em> and no clutter.
+        <h1 class="hero-display">
+          <span class="mask"><span class="mask-inner">Two engines.</span></span>
+          <span class="mask"><span class="mask-inner">One <em>honest</em> browser.</span></span>
         </h1>
 
-        <p class="hero-desc reveal-up">
-          Aetherfox combines Mozilla GeckoView and Chromium WebView in one independent app, with built-in Aether Shield filtering and local-only browsing data. Made by Adyan Rahman Zayan under ForgeBD.
+        <p class="hero-lead hero-in">
+          Aetherfox pairs Mozilla GeckoView with Chromium WebView inside a single Android app—built with on-device Aether Shield filtering, local-only data, and zero telemetry. Created independently by Adyan Rahman Zayan under ForgeBD.
         </p>
 
-        <div class="hero-cta reveal-up">
-          <button class="btn-solid btn-lg" type="button" data-open-download>
+        <div class="hero-row hero-in">
+          <button class="cta-pill cta-lg magnetic" type="button" data-open-download>
             <span class="js-hero-dl">Download APK</span>
+            <span aria-hidden="true">↓</span>
           </button>
-          <a class="btn-line btn-lg" href="https://github.com/Adyan06BD/Aetherfox" target="_blank" rel="noopener">
-            GitHub Repository ↗
+          <a class="ghost-pill cta-lg magnetic" href="https://github.com/Adyan06BD/Aetherfox" target="_blank" rel="noopener">
+            <span>Aetherfox Repo</span>
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Editorial Ruled Index (What Aetherfox Actually Does) -->
-    <section class="section" id="engines">
+    <!-- Full-Width Interactive Browser Stage (Linear x Family) -->
+    <section class="section" id="stage">
       <div class="container">
-        <div class="section-head reveal-up">
-          <div class="kicker">01 — Capabilities</div>
-          <h2>Built around real browsing problems, not marketing checklists.</h2>
-        </div>
-
-        <div class="index-list">
-          <div class="index-row reveal-up">
-            <div class="index-num">01</div>
-            <div class="index-name">GeckoView &amp; Chromium in one app</div>
-            <div class="index-body">
-              Most sites run on Mozilla’s GeckoView engine for stronger privacy defaults. If a login form, banking portal, or web app expects Chrome compatibility, switch that page to Chromium WebView without installing a second browser.
+        <div class="stage-shell reveal-node" id="stageShell">
+          <div class="stage-topbar">
+            <div class="traffic" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="stage-address">
+              <span class="shield-dot" id="stageShieldDot"></span>
+              <span class="mono" id="stageUrl">aetherfox.local/home</span>
+            </div>
+            <div class="stage-controls">
+              <div class="segmented" id="engineSeg" role="tablist" aria-label="Choose browser engine">
+                <span class="seg-glider" id="segGlider" aria-hidden="true"></span>
+                <button class="seg-item is-active" type="button" role="tab" aria-selected="true" data-engine="GeckoView">GeckoView</button>
+                <button class="seg-item" type="button" role="tab" aria-selected="false" data-engine="Chromium">Chromium</button>
+              </div>
             </div>
           </div>
 
-          <div class="index-row reveal-up">
-            <div class="index-num">02</div>
-            <div class="index-name">Aether Shield filtering</div>
-            <div class="index-body">
-              Original on-device blocking for common ads, trackers, and popups, with a safe allowlist for video streams and sign-in flows plus a per-site toggle whenever you want a page left untouched.
+          <div class="stage-body">
+            <div class="stage-left">
+              <div class="kicker">Interactive engine view</div>
+              <h2 id="stageTitle">GeckoView handles your daily reading with stricter privacy defaults.</h2>
+              <p class="muted" id="stageDesc">
+                Built on Mozilla’s independent rendering engine. When a banking portal, login form, or heavy web app expects Chrome behavior, flip that tab to Chromium WebView in one tap.
+              </p>
+              <div class="stage-toggles">
+                <button class="toggle-chip is-on" id="shieldChip" type="button">
+                  <span class="t-dot"></span>
+                  <span id="shieldChipLabel">Aether Shield: On</span>
+                </button>
+                <button class="toggle-chip" id="focusChip" type="button">
+                  <span class="t-dot"></span>
+                  <span id="focusChipLabel">Focus Mode: Off</span>
+                </button>
+              </div>
             </div>
-          </div>
 
-          <div class="index-row reveal-up">
-            <div class="index-num">03</div>
-            <div class="index-name">Made for more than just phones</div>
-            <div class="index-body">
-              Designed for Android 8.0+ phones, tablets, Samsung DeX, ChromeOS, and Android TV—with layouts that adapt cleanly across screen sizes and a focus mode for distraction-free reading.
-            </div>
-          </div>
-
-          <div class="index-row reveal-up">
-            <div class="index-num">04</div>
-            <div class="index-name">Direct releases, no middlemen</div>
-            <div class="index-body">
-              This site fetches directly from the official Aetherfox GitHub Releases feed. Every time a new version is published, the download buttons and pop-up list update themselves automatically.
+            <div class="stage-right">
+              <div class="mini-browser" id="miniBrowser">
+                <div class="mb-header">
+                  <img src="./aetherfox_logo.png" alt="" onerror="this.src='https://raw.githubusercontent.com/Adyan06BD/Aetherfox/main/aetherfox_logo.png';" />
+                  <span class="mono" id="mbEngineTag">ENGINE · GECKOVIEW</span>
+                </div>
+                <div class="mb-rows">
+                  <div class="mb-row">
+                    <span>Ad &amp; tracker filter</span>
+                    <strong id="mbFilter">Active</strong>
+                  </div>
+                  <div class="mb-row">
+                    <span>Video &amp; login allowlist</span>
+                    <strong>Protected</strong>
+                  </div>
+                  <div class="mb-row">
+                    <span>Browsing data</span>
+                    <strong>Local device only</strong>
+                  </div>
+                  <div class="mb-row">
+                    <span>Focus reading overlay</span>
+                    <strong id="mbFocus">Off</strong>
+                  </div>
+                </div>
+                <div class="mb-bottom">
+                  <span class="mono faint" id="mbStatus">Per-site control ready</span>
+                  <span class="mono" id="mbCompat">Privacy default</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Engine Switcher Preview -->
-    <section class="section">
+    <!-- Spatial Flow Diagram (Stripe-inspired) -->
+    <section class="section" id="architecture">
       <div class="container">
-        <div class="preview-band reveal-up">
-          <div class="preview-left">
-            <div class="kicker">02 — Interactive Look</div>
-            <h2>Switch engines or toggle Aether Shield in one tap.</h2>
-            <p class="muted">
-              A simple mockup showing how the two core controls work together inside Aetherfox.
-            </p>
+        <div class="section-intro reveal-node">
+          <div class="kicker">Architecture</div>
+          <h2>Every layer has one clear job.</h2>
+        </div>
 
-            <div class="seg" id="engineSeg" role="tablist" aria-label="Engine preview">
-              <button class="seg-btn is-active" type="button" role="tab" aria-selected="true" data-engine="GeckoView">GeckoView</button>
-              <button class="seg-btn" type="button" role="tab" aria-selected="false" data-engine="Chromium">Chromium</button>
-            </div>
-          </div>
+        <div class="arch-grid">
+          <article class="arch-card spot reveal-node">
+            <span class="mono faint">01</span>
+            <h3>Dual Rendering</h3>
+            <p>Mozilla GeckoView for independent everyday browsing, paired with Chromium WebView for one-tap compatibility when a specific site needs it.</p>
+          </article>
 
-          <div class="preview-card">
-            <div class="pc-top">
-              <span class="mono" id="pcUrl">example.org</span>
-              <span class="pc-status" id="pcStatus">Shield active</span>
-            </div>
+          <article class="arch-card spot reveal-node">
+            <span class="mono faint">02</span>
+            <h3>Aether Shield</h3>
+            <p>On-device filtering for ads, trackers, and popups—with safe handling for media playback and OAuth sign-in flows, plus a per-site toggle.</p>
+          </article>
 
-            <div class="pc-engine-line">
-              <span class="muted">Active renderer</span>
-              <strong id="pcEngine">GeckoView</strong>
-            </div>
+          <article class="arch-card spot reveal-node">
+            <span class="mono faint">03</span>
+            <h3>Multi-Form Android</h3>
+            <p>Built for Android 8.0+ across phones, tablets, Samsung DeX, ChromeOS, and Android TV with layouts that adapt cleanly to every screen.</p>
+          </article>
 
-            <p class="pc-desc" id="pcDesc">
-              Privacy-focused independent engine powered by Mozilla. Ideal for everyday reading, news, and general browsing.
-            </p>
-
-            <div class="pc-footer">
-              <button class="btn-line btn-sm" id="pcShieldBtn" type="button">Pause Aether Shield</button>
-              <span class="mono faint" id="pcStorage">Stored locally</span>
-            </div>
-          </div>
+          <article class="arch-card spot reveal-node">
+            <span class="mono faint">04</span>
+            <h3>Direct Release Feed</h3>
+            <p>Synced live with GitHub Releases. Every time a new version is published, the download buttons and modal update themselves automatically.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Honest Status & Limitations -->
+    <!-- Honest Status Band -->
     <section class="section" id="status">
       <div class="container">
-        <div class="two-col">
-          <div class="reveal-up">
-            <div class="kicker">03 — Honest Status</div>
-            <h2>Where Aetherfox stands right now.</h2>
+        <div class="status-split reveal-node">
+          <div>
+            <div class="kicker">Transparency</div>
+            <h2>What Aetherfox is—and what it isn’t yet.</h2>
           </div>
 
-          <div class="status-notes reveal-up">
-            <p>
-              <strong>Freeware, not open source.</strong> Aetherfox is free to download and use with no ads or paywalls, licensed as proprietary freeware. Open-source components (like Mozilla GeckoView and Chromium) are credited on the <a class="text-link" href="./license.html">License &amp; Notices</a> page.
-            </p>
-            <p>
-              <strong>Work in progress.</strong> Because Aetherfox is built independently, preview releases can occasionally crash or run into sign-in quirks on specific websites. For everyday reliability, choose the latest <strong>Stable</strong> build inside the Download window.
-            </p>
-            <p>
-              <strong>Android first.</strong> The Android build is the current focus before desktop work begins.
-            </p>
+          <div class="status-list">
+            <div class="status-item">
+              <strong>Proprietary freeware</strong>
+              <p>Free with no ads or paywalls, not open-source. Third-party engines and filter lists are credited on <a href="./license.html">License &amp; Notices</a>.</p>
+            </div>
+            <div class="status-item">
+              <strong>Actively improving</strong>
+              <p>Preview builds can occasionally crash or hit sign-in issues on specific sites. Pick the latest <strong>Stable</strong> build in the download window for daily use.</p>
+            </div>
+            <div class="status-item">
+              <strong>Android first</strong>
+              <p>Focusing on making Android solid before starting desktop builds.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Smart Feedback & Direct Contact System -->
+    <!-- Smart Feedback & Direct Contact Hub (Preserved & Upgraded) -->
     <section class="section" id="feedback">
       <div class="container">
-        <div class="feedback-grid">
-          <div class="reveal-up">
-            <div class="kicker">04 — Feedback &amp; Contact</div>
-            <h2>Tell me what’s broken or what you want next.</h2>
-            <p class="muted" style="max-width:440px;margin-top:12px;">
-              Real tester reports shape every release. Mention your phone model and Android version if you hit a bug so I can reproduce and fix it faster.
+        <div class="fb-layout">
+          <div class="reveal-node">
+            <div class="kicker">Feedback &amp; Contact</div>
+            <h2>Help shape the next build.</h2>
+            <p class="muted fb-lead">
+              Report bugs, share ideas, or tell me how Aetherfox behaves on your phone. Every note helps prioritize the next fix.
             </p>
 
-            <div class="contact-links">
-              <a class="contact-row" href="https://github.com/Adyan06BD/Aetherfox" target="_blank" rel="noopener">
+            <div class="link-stack">
+              <a class="link-item" href="https://github.com/Adyan06BD/Aetherfox" target="_blank" rel="noopener">
                 <span>Aetherfox GitHub Repository</span>
                 <span class="mono faint">Adyan06BD/Aetherfox ↗</span>
               </a>
-              <a class="contact-row" href="https://github.com/Adyan06BD/Aetherfox/issues" target="_blank" rel="noopener">
-                <span>Report a bug on GitHub Issues</span>
-                <span class="mono faint">Open issues ↗</span>
+              <a class="link-item" href="https://github.com/Adyan06BD/Aetherfox/issues" target="_blank" rel="noopener">
+                <span>GitHub Issues</span>
+                <span class="mono faint">View &amp; report ↗</span>
               </a>
-              <a class="contact-row" id="directEmailRow" href="#feedback" style="display:none;">
-                <span>Email directly (Gmail)</span>
-                <span class="mono faint" id="directEmailText"></span>
+              <a class="link-item" id="directEmailLink" href="#feedback" style="display:none;">
+                <span>Direct Gmail</span>
+                <span class="mono faint" id="directEmailValue"></span>
               </a>
             </div>
           </div>
 
-          <form class="fb-panel reveal-up" id="fbForm">
-            <div class="fb-cats" role="group" aria-label="Feedback category">
-              <button class="cat-chip is-active" type="button" data-cat="Bug Report">Bug Report</button>
-              <button class="cat-chip" type="button" data-cat="Feature Idea">Feature Idea</button>
-              <button class="cat-chip" type="button" data-cat="Website">Website</button>
-              <button class="cat-chip" type="button" data-cat="General">General</button>
+          <form class="fb-box reveal-node" id="fbForm">
+            <div class="cat-row" role="group" aria-label="Category">
+              <button class="cat-btn is-active" type="button" data-cat="Bug Report">Bug Report</button>
+              <button class="cat-btn" type="button" data-cat="Feature Idea">Feature Idea</button>
+              <button class="cat-btn" type="button" data-cat="Website">Website</button>
+              <button class="cat-btn" type="button" data-cat="General">General</button>
             </div>
 
-            <div class="field-row">
-              <div class="field">
-                <label for="fbName">Your name (optional)</label>
+            <div class="form-grid">
+              <div class="input-group">
+                <label for="fbName">Name (optional)</label>
                 <input id="fbName" type="text" maxlength="50" placeholder="e.g. Rafi" />
               </div>
-              <div class="field">
+              <div class="input-group">
                 <label for="fbVersion">Version</label>
                 <select id="fbVersion"><option value="Latest">Latest release</option></select>
               </div>
             </div>
 
-            <div class="field">
-              <label for="fbDevice">Phone model / Android version (optional)</label>
-              <input id="fbDevice" type="text" maxlength="80" placeholder="e.g. Redmi Note 12, Android 14" />
+            <div class="input-group">
+              <label for="fbDevice">Phone / Android version (optional)</label>
+              <input id="fbDevice" type="text" maxlength="80" placeholder="e.g. OnePlus Nord CE4 Lite, Android 16" />
             </div>
 
-            <div class="field">
+            <div class="input-group">
               <label for="fbMessage">Message</label>
-              <textarea id="fbMessage" rows="4" required maxlength="800" placeholder="What happened, or what would make Aetherfox better for you?"></textarea>
+              <textarea id="fbMessage" rows="4" required maxlength="800" placeholder="What worked well, what broke, or what should be added?"></textarea>
             </div>
 
-            <div class="fb-actions">
-              <button class="btn-solid btn-sm" type="button" id="sendGithubBtn">Send via GitHub Issue ↗</button>
-              <button class="btn-line btn-sm" type="button" id="sendGmailBtn" style="display:none;">Send via Gmail ↗</button>
-              <button class="btn-line btn-sm" type="button" id="copyReportBtn">Copy Text</button>
-              <button class="btn-line btn-sm" type="submit">Save Here</button>
+            <div class="fb-btn-row">
+              <button class="cta-pill cta-sm" type="button" id="sendGithubBtn">Open GitHub Issue ↗</button>
+              <button class="ghost-pill cta-sm" type="button" id="sendGmailBtn" style="display:none;">Send via Gmail ↗</button>
+              <button class="ghost-pill cta-sm" type="button" id="copyReportBtn">Copy Text</button>
+              <button class="ghost-pill cta-sm" type="submit">Save Here</button>
             </div>
-            <div class="fb-status" id="fbStatus" role="status"></div>
+            <div class="fb-feedback" id="fbStatus" role="status"></div>
           </form>
         </div>
       </div>
@@ -295,46 +327,67 @@
     <div class="container footer-row">
       <span>© 2027 Adyan Rahman Zayan · ForgeBD</span>
       <div class="footer-links">
-        <button class="footer-link-btn" type="button" data-open-download>Download</button>
+        <button class="footer-btn" type="button" data-open-download>Download</button>
         <a href="./license.html">License &amp; Notices</a>
         <a href="https://github.com/Adyan06BD/Aetherfox" target="_blank" rel="noopener">GitHub Repo</a>
       </div>
     </div>
   </footer>
 
-  <!-- Direct Auto-Updating Download Pop-Up -->
-  <div class="modal-backdrop" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <div class="modal-head">
+  <!-- Direct Auto-Updating Download Sheet (Family-style spring) -->
+  <div class="overlay" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
+    <div class="sheet">
+      <div class="sheet-head">
         <div>
-          <h2 id="modalTitle">Download Aetherfox</h2>
-          <p>Pulled directly from GitHub Releases. Pick a version to start downloading.</p>
+          <h2 id="dlTitle">Download Aetherfox</h2>
+          <p>Live from the official GitHub Releases feed. Tap an APK to start downloading directly.</p>
         </div>
-        <button class="modal-close" type="button" id="closeModalBtn" aria-label="Close">&times;</button>
+        <button class="close-btn" id="closeModalBtn" type="button" aria-label="Close">&times;</button>
       </div>
 
       <div id="releaseContainer">
-        <div class="loader-text">Loading official releases…</div>
+        <div class="loader">Loading releases…</div>
       </div>
 
-      <button class="toggle-older" id="toggleOlderBtn" type="button" style="display:none;">Show older releases</button>
+      <button class="older-btn" id="toggleOlderBtn" type="button" style="display:none;">Show older releases</button>
 
-      <details class="install-help">
-        <summary>First time installing an Android APK?</summary>
+      <details class="apk-help">
+        <summary>First time installing an APK?</summary>
         <ol>
-          <li>Choose <strong>Modern Phones</strong> for almost every phone made in the last 6–7 years.</li>
-          <li>When the download finishes, tap the file from your notifications or Downloads folder.</li>
+          <li>Pick <strong>Modern Phones</strong> for almost every Android phone from the last 6–7 years.</li>
+          <li>Open the finished file from your notifications or Downloads folder.</li>
           <li>Allow installation from your browser if Android asks, then tap <strong>Install</strong>.</li>
         </ol>
       </details>
     </div>
   </div>
 
-  <!-- Optional calm scroll reveal library -->
+  <!-- Linear-Inspired Command Palette (Cmd+K / Ctrl+K) -->
+  <div class="overlay" id="cmdOverlay" role="dialog" aria-modal="true" aria-label="Quick command menu">
+    <div class="cmd-box">
+      <div class="cmd-head">
+        <input id="cmdInput" type="text" placeholder="Jump to section or action…" autocomplete="off" />
+        <button class="close-btn" id="cmdCloseBtn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="cmd-list" id="cmdList">
+        <button class="cmd-item" type="button" data-cmd="download"><span>Download latest APK</span><kbd>D</kbd></button>
+        <button class="cmd-item" type="button" data-cmd="stage"><span>Interactive engine stage</span><kbd>S</kbd></button>
+        <button class="cmd-item" type="button" data-cmd="architecture"><span>Architecture overview</span><kbd>A</kbd></button>
+        <button class="cmd-item" type="button" data-cmd="feedback"><span>Send feedback / contact</span><kbd>F</kbd></button>
+        <button class="cmd-item" type="button" data-cmd="theme"><span>Toggle light / dark mode</span><kbd>T</kbd></button>
+        <a class="cmd-item" href="https://github.com/Adyan06BD/Aetherfox" target="_blank" rel="noopener"><span>Open Aetherfox GitHub Repo</span><kbd>↗</kbd></a>
+        <a class="cmd-item" href="./license.html"><span>View License &amp; Notices</span><kbd>→</kbd></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Motion Libraries -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
 
+  <!-- Modular Aetherfox Scripts -->
+  <script src="./shader.js" defer></script>
   <script src="./releases.js" defer></script>
   <script src="./motion.js" defer></script>
 </body>
